@@ -3,9 +3,81 @@ import type { ModelInfo } from "../model.js"
 // https://openai.com/api/pricing/
 export type OpenAiNativeModelId = keyof typeof openAiNativeModels
 
-export const openAiNativeDefaultModelId: OpenAiNativeModelId = "gpt-5.6-sol"
+export const openAiNativeDefaultModelId: OpenAiNativeModelId = "gpt-6.2-sol"
 
 export const openAiNativeModels = {
+	"gpt-6.2-sol": {
+		maxTokens: 128000,
+		contextWindow: 1_050_000,
+		includedTools: ["apply_patch"],
+		excludedTools: ["apply_diff", "write_to_file"],
+		supportsImages: true,
+		supportsPromptCache: true,
+		supportsReasoningEffort: ["low", "medium", "high", "xhigh", "max"],
+		requiredReasoningEffort: true,
+		reasoningEffort: "low",
+		inputPrice: 2.0,
+		outputPrice: 10.0,
+		cacheWritesPrice: 2.5,
+		cacheReadsPrice: 0.1,
+		longContextPricing: {
+			thresholdTokens: 272_000,
+			inputPriceMultiplier: 2,
+			outputPriceMultiplier: 1.5,
+			cacheWritesPriceMultiplier: 2,
+			cacheReadsPriceMultiplier: 2,
+			appliesToServiceTiers: ["default", "priority"],
+		},
+		supportsVerbosity: true,
+		supportsTemperature: false,
+		tiers: [
+			{
+				name: "priority",
+				contextWindow: 1_050_000,
+				inputPrice: 4.0,
+				outputPrice: 20.0,
+				cacheWritesPrice: 5.0,
+				cacheReadsPrice: 0.2,
+			},
+		],
+		description: "GPT-6.2 Sol: Fast, go-to model for coding and everyday work",
+	},
+	"gpt-6.2-astra": {
+		maxTokens: 128000,
+		contextWindow: 1_050_000,
+		includedTools: ["apply_patch"],
+		excludedTools: ["apply_diff", "write_to_file"],
+		supportsImages: true,
+		supportsPromptCache: true,
+		supportsReasoningEffort: ["low", "medium", "high", "xhigh", "max"],
+		requiredReasoningEffort: true,
+		reasoningEffort: "low",
+		inputPrice: 8.0,
+		outputPrice: 40.0,
+		cacheWritesPrice: 10.0,
+		cacheReadsPrice: 0.4,
+		longContextPricing: {
+			thresholdTokens: 272_000,
+			inputPriceMultiplier: 2,
+			outputPriceMultiplier: 1.5,
+			cacheWritesPriceMultiplier: 2,
+			cacheReadsPriceMultiplier: 2,
+			appliesToServiceTiers: ["default", "priority"],
+		},
+		supportsVerbosity: true,
+		supportsTemperature: false,
+		tiers: [
+			{
+				name: "priority",
+				contextWindow: 1_050_000,
+				inputPrice: 16.0,
+				outputPrice: 80.0,
+				cacheWritesPrice: 20.0,
+				cacheReadsPrice: 0.8,
+			},
+		],
+		description: "GPT-6.2 Astra: OpenAI's most capable model for complex coding and professional work",
+	},
 	"gpt-6.1-sol": {
 		maxTokens: 128000,
 		contextWindow: 1_050_000,

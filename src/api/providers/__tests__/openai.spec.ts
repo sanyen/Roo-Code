@@ -548,6 +548,7 @@ describe("OpenAiHandler", () => {
 				{
 					model: mockOptions.openAiModelId,
 					messages: [{ role: "user", content: "Test prompt" }],
+					stream: true,
 				},
 				{},
 			)
@@ -559,8 +560,10 @@ describe("OpenAiHandler", () => {
 		})
 
 		it("should handle empty response", async () => {
-			mockCreate.mockImplementationOnce(() => ({
-				choices: [{ message: { content: "" } }],
+			mockCreate.mockImplementationOnce(async () => ({
+				[Symbol.asyncIterator]: async function* () {
+					yield { choices: [{ delta: { content: "" } }] }
+				},
 			}))
 			const result = await handler.completePrompt("Test prompt")
 			expect(result).toBe("")
@@ -702,6 +705,7 @@ describe("OpenAiHandler", () => {
 				{
 					model: azureOptions.openAiModelId,
 					messages: [{ role: "user", content: "Test prompt" }],
+					stream: true,
 				},
 				{ path: "/models/chat/completions" },
 			)

@@ -789,6 +789,9 @@ export interface ClineApiReqInfo {
 	request?: string
 	tokensIn?: number
 	tokensOut?: number
+	promptTokensProcessed?: number
+	promptTokensTotal?: number
+	generationSpeedTokensPerSecond?: number
 	cacheWrites?: number
 	cacheReads?: number
 	cost?: number

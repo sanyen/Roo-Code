@@ -162,6 +162,8 @@
 		"title": "API Request",
 		"failed": "API Request Failed",
 		"streaming": "API Request...",
+		"processingProgress": "{{processed}}/{{total}} tokens - {{percent}}%",
+		"tokenSummary": "{{input}} in / {{output}} out - {{speed}} tks",
 		"cancelled": "API Request Cancelled",
 		"streamingFailed": "API Streaming Failed",
 		"rateLimitWait": "Rate limiting",

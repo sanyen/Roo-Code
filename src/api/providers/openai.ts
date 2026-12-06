@@ -16,7 +16,7 @@ import { TagMatcher } from "../../utils/tag-matcher"
 
 import { convertToOpenAiMessages } from "../transform/openai-format"
 import { convertToR1Format } from "../transform/r1-format"
-import { ApiStream, ApiStreamUsageChunk } from "../transform/stream"
+import { ApiStream, ApiStreamChunk, ApiStreamUsageChunk } from "../transform/stream"
 import { getModelParams } from "../transform/model-params"
 
 import { DEFAULT_HEADERS } from "./constants"
@@ -24,6 +24,50 @@ import { BaseProvider } from "./base-provider"
 import type { SingleCompletionHandler, ApiHandlerCreateMessageMetadata } from "../index"
 import { getApiRequestTimeout } from "./utils/timeout-config"
 import { handleOpenAIError } from "./utils/openai-error-handler"
+
+type OpenAiStreamingRequestOptions = OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming & {
+	return_progress?: boolean
+	timings_per_token?: boolean
+}
+
+type LlamaCppStreamMetadata = {
+	prompt_progress?: {
+		processed?: number
+		total?: number
+	}
+	timings?: {
+		prompt_n?: number
+		predicted_n?: number
+		predicted_per_second?: number
+	}
+}
+
+function getLlamaCppStreamMetadata(chunk: OpenAI.Chat.Completions.ChatCompletionChunk): LlamaCppStreamMetadata {
+	return chunk as OpenAI.Chat.Completions.ChatCompletionChunk & LlamaCppStreamMetadata
+}
+
+function* getLlamaCppProgressChunks(chunk: OpenAI.Chat.Completions.ChatCompletionChunk): Generator<ApiStreamChunk> {
+	const metadata = getLlamaCppStreamMetadata(chunk)
+	const progress = metadata.prompt_progress
+	if (
+		typeof progress?.processed === "number" &&
+		Number.isFinite(progress.processed) &&
+		typeof progress.total === "number" &&
+		Number.isFinite(progress.total) &&
+		progress.total > 0
+	) {
+		yield {
+			type: "processing_progress",
+			processedTokens: progress.processed,
+			totalTokens: progress.total,
+		}
+	}
+
+	const tokensPerSecond = metadata.timings?.predicted_per_second
+	if (typeof tokensPerSecond === "number" && Number.isFinite(tokensPerSecond) && tokensPerSecond > 0) {
+		yield { type: "generation_speed", tokensPerSecond }
+	}
+}
 
 // TODO: Rename this to OpenAICompatibleHandler. Also, I think the
 // `OpenAINativeHandler` can subclass from this, since it's obviously
@@ -152,7 +196,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 			const isGrokXAI = this._isGrokXAI(this.options.openAiBaseUrl)
 
-			const requestOptions: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
+			const requestOptions: OpenAiStreamingRequestOptions = {
 				model: modelId,
 				temperature: this.options.modelTemperature ?? (deepseekReasoner ? DEEP_SEEK_DEFAULT_TEMPERATURE : 0),
 				messages: convertedMessages,
@@ -162,6 +206,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 				tools: this.convertToolsForOpenAI(metadata?.tools),
 				tool_choice: metadata?.tool_choice,
 				parallel_tool_calls: metadata?.parallelToolCalls ?? true,
+				...(this.shouldRequestServerProgress() ? { return_progress: true, timings_per_token: true } : {}),
 			}
 
 			// Add max_tokens if needed
@@ -187,9 +232,12 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 			)
 
 			let lastUsage
+			let lastServerTimings: LlamaCppStreamMetadata["timings"]
 			const activeToolCallIds = new Set<string>()
 
 			for await (const chunk of stream) {
+				yield* getLlamaCppProgressChunks(chunk)
+				lastServerTimings = getLlamaCppStreamMetadata(chunk).timings ?? lastServerTimings
 				const delta = chunk.choices?.[0]?.delta ?? {}
 				const finishReason = chunk.choices?.[0]?.finish_reason
 
@@ -219,6 +267,19 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 			if (lastUsage) {
 				yield this.processUsageMetrics(lastUsage, modelInfo)
+			} else if (lastServerTimings?.prompt_n !== undefined && lastServerTimings.predicted_n !== undefined) {
+				yield {
+					type: "usage",
+					inputTokens: lastServerTimings.prompt_n,
+					outputTokens: lastServerTimings.predicted_n,
+				}
+			}
+
+			if (lastServerTimings?.predicted_per_second) {
+				yield {
+					type: "generation_speed",
+					tokensPerSecond: lastServerTimings.predicted_per_second,
+				}
 			}
 		} else {
 			const requestOptions: OpenAI.Chat.Completions.ChatCompletionCreateParamsNonStreaming = {
@@ -344,7 +405,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 		if (this.options.openAiStreamingEnabled ?? true) {
 			const isGrokXAI = this._isGrokXAI(this.options.openAiBaseUrl)
 
-			const requestOptions: OpenAI.Chat.Completions.ChatCompletionCreateParamsStreaming = {
+			const requestOptions: OpenAiStreamingRequestOptions = {
 				model: modelId,
 				messages: [
 					{
@@ -361,6 +422,7 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 				tools: this.convertToolsForOpenAI(metadata?.tools),
 				tool_choice: metadata?.tool_choice,
 				parallel_tool_calls: metadata?.parallelToolCalls ?? true,
+				...(this.shouldRequestServerProgress() ? { return_progress: true, timings_per_token: true } : {}),
 			}
 
 			// O3 family models do not support the deprecated max_tokens parameter
@@ -436,8 +498,12 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 
 	private async *handleStreamResponse(stream: AsyncIterable<OpenAI.Chat.Completions.ChatCompletionChunk>): ApiStream {
 		const activeToolCallIds = new Set<string>()
+		let lastUsage: OpenAI.Chat.Completions.ChatCompletionChunk["usage"]
+		let lastServerTimings: LlamaCppStreamMetadata["timings"]
 
 		for await (const chunk of stream) {
+			yield* getLlamaCppProgressChunks(chunk)
+			lastServerTimings = getLlamaCppStreamMetadata(chunk).timings ?? lastServerTimings
 			const delta = chunk.choices?.[0]?.delta
 			const finishReason = chunk.choices?.[0]?.finish_reason
 
@@ -453,13 +519,52 @@ export class OpenAiHandler extends BaseProvider implements SingleCompletionHandl
 			}
 
 			if (chunk.usage) {
-				yield {
-					type: "usage",
-					inputTokens: chunk.usage.prompt_tokens || 0,
-					outputTokens: chunk.usage.completion_tokens || 0,
-				}
+				lastUsage = chunk.usage
 			}
 		}
+
+		if (lastUsage) {
+			yield {
+				type: "usage",
+				inputTokens: lastUsage.prompt_tokens || 0,
+				outputTokens: lastUsage.completion_tokens || 0,
+			}
+		} else if (lastServerTimings?.prompt_n !== undefined && lastServerTimings.predicted_n !== undefined) {
+			yield {
+				type: "usage",
+				inputTokens: lastServerTimings.prompt_n,
+				outputTokens: lastServerTimings.predicted_n,
+			}
+		}
+
+		if (lastServerTimings?.predicted_per_second) {
+			yield {
+				type: "generation_speed",
+				tokensPerSecond: lastServerTimings.predicted_per_second,
+			}
+		}
+	}
+
+	private shouldRequestServerProgress(): boolean {
+		const baseUrl = this.options.openAiBaseUrl
+		if (!baseUrl) {
+			return false
+		}
+
+		let hostname: string
+		try {
+			hostname = new URL(baseUrl).hostname.toLowerCase()
+		} catch {
+			return false
+		}
+
+		return (
+			hostname !== "api.openai.com" &&
+			!hostname.endsWith(".openai.azure.com") &&
+			!hostname.endsWith(".services.ai.azure.com") &&
+			!hostname.endsWith(".x.ai") &&
+			hostname !== "x.ai"
+		)
 	}
 
 	/**

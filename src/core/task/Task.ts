@@ -2699,6 +2699,15 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 				let inputTokens = 0
 				let outputTokens = 0
 				let totalCost: number | undefined
+				let generationStartedAt: number | undefined
+				let generationDurationMs: number | undefined
+				let reportedGenerationSpeed: number | undefined
+
+				const captureGenerationDuration = () => {
+					if (generationStartedAt !== undefined && generationDurationMs === undefined) {
+						generationDurationMs = Math.max(0, performance.now() - generationStartedAt)
+					}
+				}
 
 				// We can't use `api_req_finished` anymore since it's a unique case
 				// where it could come after a streaming message (i.e. in the middle
@@ -2739,16 +2748,42 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 									cacheReadTokens,
 								)
 
+					const measuredGenerationSpeed =
+						generationDurationMs !== undefined &&
+						generationDurationMs > 0 &&
+						costResult.totalOutputTokens > 0
+							? (costResult.totalOutputTokens * 1000) / generationDurationMs
+							: undefined
+
+					delete existingData.promptTokensProcessed
+					delete existingData.promptTokensTotal
+
 					this.clineMessages[lastApiReqIndex].text = JSON.stringify({
 						...existingData,
 						tokensIn: costResult.totalInputTokens,
 						tokensOut: costResult.totalOutputTokens,
+						generationSpeedTokensPerSecond: reportedGenerationSpeed ?? measuredGenerationSpeed,
 						cacheWrites: cacheWriteTokens,
 						cacheReads: cacheReadTokens,
 						cost: totalCost ?? costResult.totalCost,
 						cancelReason,
 						streamingFailedMessage,
 					} satisfies ClineApiReqInfo)
+				}
+
+				const updateApiReqProgress = async (processedTokens: number, totalTokens: number) => {
+					if (lastApiReqIndex < 0 || !this.clineMessages[lastApiReqIndex]) {
+						return
+					}
+
+					const apiReqMessage = this.clineMessages[lastApiReqIndex]
+					const existingData = JSON.parse(apiReqMessage.text || "{}")
+					apiReqMessage.text = JSON.stringify({
+						...existingData,
+						promptTokensProcessed: processedTokens,
+						promptTokensTotal: totalTokens,
+					} satisfies ClineApiReqInfo)
+					await this.updateClineMessage(apiReqMessage)
 				}
 
 				const abortStream = async (cancelReason: ClineApiReqCancelReason, streamingFailedMessage?: string) => {
@@ -2843,14 +2878,32 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 					let item = await nextChunkWithAbort()
 					while (!item.done) {
 						const chunk = item.value
-						item = await nextChunkWithAbort()
 						if (!chunk) {
+							item = await nextChunkWithAbort()
 							// Sometimes chunk is undefined, no idea that can cause
 							// it, but this workaround seems to fix it.
 							continue
 						}
 
+						if (chunk.type === "processing_progress") {
+							await updateApiReqProgress(chunk.processedTokens, chunk.totalTokens)
+						}
+
+						if (
+							generationStartedAt === undefined &&
+							(chunk.type === "text" || chunk.type === "reasoning" || chunk.type.startsWith("tool_call"))
+						) {
+							generationStartedAt = performance.now()
+						}
+
+						item = await nextChunkWithAbort()
+
 						switch (chunk.type) {
+							case "processing_progress":
+								break
+							case "generation_speed":
+								reportedGenerationSpeed = chunk.tokensPerSecond
+								break
 							case "reasoning": {
 								reasoningMessage += chunk.text
 								// Only apply formatting if the message contains sentence-ending punctuation followed by **
@@ -3171,8 +3224,22 @@ export class Task extends EventEmitter<TaskEvents> implements TaskLike {
 									bgCacheWriteTokens += chunk.cacheWriteTokens ?? 0
 									bgCacheReadTokens += chunk.cacheReadTokens ?? 0
 									bgTotalCost = chunk.totalCost
+								} else if (chunk?.type === "generation_speed") {
+									reportedGenerationSpeed = chunk.tokensPerSecond
+								} else if (chunk?.type === "processing_progress") {
+									await updateApiReqProgress(chunk.processedTokens, chunk.totalTokens)
+								} else if (
+									chunk &&
+									generationStartedAt === undefined &&
+									(chunk.type === "text" ||
+										chunk.type === "reasoning" ||
+										chunk.type.startsWith("tool_call"))
+								) {
+									generationStartedAt = performance.now()
 								}
 							}
+
+							captureGenerationDuration()
 
 							if (
 								usageFound ||

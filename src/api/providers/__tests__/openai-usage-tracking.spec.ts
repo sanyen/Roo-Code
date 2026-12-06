@@ -234,5 +234,51 @@ describe("OpenAiHandler with usage tracking fix", () => {
 			const usageChunks = chunks.filter((chunk) => chunk.type === "usage")
 			expect(usageChunks).toHaveLength(0)
 		})
+
+		it("requests and normalizes llama.cpp prompt progress for custom compatible URLs", async () => {
+			const customHandler = new OpenAiHandler({
+				...mockOptions,
+				openAiBaseUrl: "http://localhost:8080/v1",
+			})
+			mockCreate.mockImplementationOnce(async (options) => {
+				expect(options.return_progress).toBe(true)
+				expect(options.timings_per_token).toBe(true)
+
+				return {
+					[Symbol.asyncIterator]: async function* () {
+						yield {
+							choices: [{ delta: {}, index: 0 }],
+							prompt_progress: { processed: 32, total: 128, cache: 0 },
+						}
+						yield {
+							choices: [{ delta: { content: "Done" }, index: 0 }],
+							timings: { prompt_n: 128, predicted_n: 6, predicted_per_second: 24 },
+						}
+					},
+				}
+			})
+
+			const chunks = []
+			for await (const chunk of customHandler.createMessage(systemPrompt, messages)) {
+				chunks.push(chunk)
+			}
+
+			expect(chunks).toContainEqual({
+				type: "processing_progress",
+				processedTokens: 32,
+				totalTokens: 128,
+			})
+			expect(chunks).toContainEqual({ type: "usage", inputTokens: 128, outputTokens: 6 })
+			expect(chunks).toContainEqual({ type: "generation_speed", tokensPerSecond: 24 })
+		})
+
+		it("does not request llama.cpp progress from the standard OpenAI endpoint", async () => {
+			for await (const _chunk of handler.createMessage(systemPrompt, messages)) {
+				// Drain the request stream.
+			}
+
+			expect(mockCreate.mock.calls[0][0]).not.toHaveProperty("return_progress")
+			expect(mockCreate.mock.calls[0][0]).not.toHaveProperty("timings_per_token")
+		})
 	})
 })

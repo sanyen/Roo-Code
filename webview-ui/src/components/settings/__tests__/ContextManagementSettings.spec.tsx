@@ -2,6 +2,7 @@
 
 import { render, screen, fireEvent, waitFor } from "@/utils/test-utils"
 import { ContextManagementSettings } from "../ContextManagementSettings"
+import { vscode } from "@/utils/vscode"
 
 // Mock the translation hook
 vi.mock("@/hooks/useAppTranslation", () => ({
@@ -47,15 +48,15 @@ vi.mock("@/components/ui", () => ({
 			{children}
 		</button>
 	),
-	Select: ({ children, ...props }: any) => (
-		<div role="combobox" {...props}>
+	Select: ({ children, value, onValueChange, ...props }: any) => (
+		<select value={value} onChange={(event) => onValueChange(event.target.value)} {...props}>
 			{children}
-		</div>
+		</select>
 	),
-	SelectTrigger: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-	SelectValue: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-	SelectContent: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-	SelectItem: ({ children, ...props }: any) => <div {...props}>{children}</div>,
+	SelectTrigger: ({ children }: any) => <>{children}</>,
+	SelectValue: () => null,
+	SelectContent: ({ children }: any) => <>{children}</>,
+	SelectItem: ({ children, ...props }: any) => <option {...props}>{children}</option>,
 	StandardTooltip: ({ children, content }: any) => <div title={content}>{children}</div>,
 }))
 
@@ -390,6 +391,29 @@ describe("ContextManagementSettings", () => {
 		it("displays correct auto condense context percent value", () => {
 			render(<ContextManagementSettings {...autoCondenseProps} />)
 			expect(screen.getByText("75%")).toBeInTheDocument()
+		})
+
+		it("selects the built-in default profile independently from the global threshold", () => {
+			render(
+				<ContextManagementSettings
+					{...autoCondenseProps}
+					listApiConfigMeta={[{ id: "default", name: "Default" }]}
+					profileThresholds={{ default: 45 }}
+					setCachedStateField={vi.fn()}
+				/>,
+			)
+
+			const profileSelect = screen.getByTestId("threshold-profile-select")
+			expect(profileSelect).toHaveValue("global")
+			fireEvent.change(profileSelect, { target: { value: "profile:default" } })
+
+			expect(screen.getByTestId("condense-threshold-slider")).toHaveValue("45")
+			fireEvent.change(screen.getByTestId("condense-threshold-slider"), { target: { value: "46" } })
+
+			expect(vscode.postMessage).toHaveBeenCalledWith({
+				type: "updateSettings",
+				updatedSettings: { profileThresholds: { default: 46 } },
+			})
 		})
 	})
 

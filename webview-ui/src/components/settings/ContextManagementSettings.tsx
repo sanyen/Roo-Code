@@ -25,6 +25,9 @@ import { Section } from "./Section"
 import { SearchableSetting } from "./SearchableSetting"
 import { vscode } from "@/utils/vscode"
 
+const DEFAULT_THRESHOLD_PROFILE = "global"
+const PROFILE_THRESHOLD_PREFIX = "profile:"
+
 type ContextManagementSettingsProps = HTMLAttributes<HTMLDivElement> & {
 	autoCondenseContext: boolean
 	autoCondenseContextPercent: number
@@ -87,7 +90,11 @@ export const ContextManagementSettings = ({
 	...props
 }: ContextManagementSettingsProps) => {
 	const { t } = useAppTranslation()
-	const [selectedThresholdProfile, setSelectedThresholdProfile] = React.useState<string>("default")
+	const [selectedThresholdProfile, setSelectedThresholdProfile] = React.useState<string>(DEFAULT_THRESHOLD_PROFILE)
+	const selectedProfileId =
+		selectedThresholdProfile === DEFAULT_THRESHOLD_PROFILE
+			? undefined
+			: selectedThresholdProfile.slice(PROFILE_THRESHOLD_PREFIX.length)
 
 	// Helper function to get the CONDENSE prompt value
 	const getCondensePromptValue = (): string => {
@@ -114,10 +121,10 @@ export const ContextManagementSettings = ({
 
 	// Helper function to get the current threshold value based on selected profile
 	const getCurrentThresholdValue = () => {
-		if (selectedThresholdProfile === "default") {
+		if (selectedProfileId === undefined) {
 			return autoCondenseContextPercent
 		}
-		const profileThreshold = profileThresholds[selectedThresholdProfile]
+		const profileThreshold = profileThresholds[selectedProfileId]
 		if (profileThreshold === undefined || profileThreshold === -1) {
 			return autoCondenseContextPercent // Use default if profile not configured or set to -1
 		}
@@ -126,12 +133,12 @@ export const ContextManagementSettings = ({
 
 	// Helper function to handle threshold changes
 	const handleThresholdChange = (value: number) => {
-		if (selectedThresholdProfile === "default") {
+		if (selectedProfileId === undefined) {
 			setCachedStateField("autoCondenseContextPercent", value)
 		} else {
 			const newThresholds = {
 				...profileThresholds,
-				[selectedThresholdProfile]: value,
+				[selectedProfileId]: value,
 			}
 
 			setCachedStateField("profileThresholds", newThresholds)
@@ -492,7 +499,7 @@ export const ContextManagementSettings = ({
 						</div>
 						<div>
 							<Select
-								value={selectedThresholdProfile || "default"}
+								value={selectedThresholdProfile}
 								onValueChange={(value) => {
 									setSelectedThresholdProfile(value)
 								}}
@@ -506,7 +513,7 @@ export const ContextManagementSettings = ({
 									/>
 								</SelectTrigger>
 								<SelectContent>
-									<SelectItem value="default">
+									<SelectItem value={DEFAULT_THRESHOLD_PROFILE}>
 										{t("settings:contextManagement.condensingThreshold.defaultProfile") ||
 											"Default (applies to all unconfigured profiles)"}
 									</SelectItem>
@@ -524,7 +531,9 @@ export const ContextManagementSettings = ({
 													: ` (${profileThreshold}%)`
 												: ""
 										return (
-											<SelectItem key={config.id} value={config.id}>
+											<SelectItem
+												key={config.id}
+												value={`${PROFILE_THRESHOLD_PREFIX}${config.id}`}>
 												{config.name}
 												{thresholdDisplay}
 											</SelectItem>
@@ -548,7 +557,7 @@ export const ContextManagementSettings = ({
 								<span className="w-20">{getCurrentThresholdValue()}%</span>
 							</div>
 							<div className="text-vscode-descriptionForeground text-sm mt-1">
-								{selectedThresholdProfile === "default"
+								{selectedProfileId === undefined
 									? t("settings:contextManagement.condensingThreshold.defaultDescription", {
 											threshold: autoCondenseContextPercent,
 										})

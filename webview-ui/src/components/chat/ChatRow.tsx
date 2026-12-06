@@ -76,6 +76,15 @@ import { cn } from "@/lib/utils"
 import { PathTooltip } from "../ui/PathTooltip"
 import { OpenMarkdownPreviewButton } from "./OpenMarkdownPreviewButton"
 
+const tokenCountFormatter = new Intl.NumberFormat("en-US", {
+	notation: "compact",
+	maximumFractionDigits: 1,
+})
+
+function formatTokenCount(count: number): string {
+	return tokenCountFormatter.format(count).replace(/[KMBT]$/, (suffix) => suffix.toLowerCase())
+}
+
 // Helper function to get previous todos before a specific message
 function getPreviousTodos(messages: ClineMessage[], currentMessageTs: number): any[] {
 	// Find the previous updateTodoList message before the current one
@@ -341,14 +350,14 @@ export const ChatRowContent = ({
 				const apiRequestLabel =
 					cost !== undefined && hasGenerationSummary
 						? `${t("chat:apiRequest.title")} - ${t("chat:apiRequest.tokenSummary", {
-								input: inputTokens,
-								output: outputTokens,
+								input: formatTokenCount(inputTokens),
+								output: formatTokenCount(outputTokens),
 								speed: generationSpeed.toFixed(1),
 							})}`
 						: isLast && hasPromptProgress
 							? `${t("chat:apiRequest.title")} - ${t("chat:apiRequest.processingProgress", {
-									processed: processedTokens,
-									total: totalPromptTokens,
+									processed: formatTokenCount(processedTokens),
+									total: formatTokenCount(totalPromptTokens),
 									percent: promptProgressPercent,
 								})}`
 							: cost !== null && cost !== undefined

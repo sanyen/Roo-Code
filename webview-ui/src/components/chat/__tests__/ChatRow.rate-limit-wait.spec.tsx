@@ -115,12 +115,12 @@ describe("ChatRow - rate limit wait", () => {
 				say: "api_req_started",
 				ts: Date.now(),
 				partial: true,
-				text: JSON.stringify({ promptTokensProcessed: 512, promptTokensTotal: 1024 }),
+				text: JSON.stringify({ promptTokensProcessed: 123400, promptTokensTotal: 200000 }),
 			},
 			true,
 		)
 
-		expect(screen.getByText("API Request - 512/1024 tokens - 50%")).toBeInTheDocument()
+		expect(screen.getByText("API Request - 123.4k/200k tokens - 62%")).toBeInTheDocument()
 	})
 
 	it("shows token usage and generation speed after the request completes", () => {
@@ -138,5 +138,22 @@ describe("ChatRow - rate limit wait", () => {
 		})
 
 		expect(screen.getByText("API Request - 100 in / 20 out - 10.0 tks")).toBeInTheDocument()
+	})
+
+	it("formats large input and output token counts compactly", () => {
+		renderChatRow({
+			type: "say",
+			say: "api_req_started",
+			ts: Date.now(),
+			partial: false,
+			text: JSON.stringify({
+				cost: 0.001,
+				tokensIn: 123400,
+				tokensOut: 234567,
+				generationSpeedTokensPerSecond: 10,
+			}),
+		})
+
+		expect(screen.getByText("API Request - 123.4k in / 234.6k out - 10.0 tks")).toBeInTheDocument()
 	})
 })

@@ -8,13 +8,21 @@ import { ChatRowContent } from "../ChatRow"
 // Mock i18n
 vi.mock("react-i18next", () => ({
 	useTranslation: () => ({
-		t: (key: string) => {
+		t: (key: string, values?: Record<string, number | string>) => {
 			const map: Record<string, string> = {
+				"chat:apiRequest.title": "API Request",
+				"chat:apiRequest.streaming": "API Request...",
 				"chat:apiRequest.rateLimitWait": "Rate limiting",
 				"chat:apiRequest.failed": "API Request Failed",
 				"chat:apiRequest.errorTitle": "Provider Error",
 				"chat:apiRequest.errorMessage.unknown": "Unknown API error. Please report this on GitHub.",
 				"chat:apiRequest.errorMessage.docs": "Docs",
+			}
+			if (key === "chat:apiRequest.processingProgress") {
+				return `${values?.processed}/${values?.total} tokens - ${values?.percent}%`
+			}
+			if (key === "chat:apiRequest.tokenSummary") {
+				return `${values?.input} in / ${values?.output} out - ${values?.speed} tokens/s`
 			}
 			return map[key] ?? key
 		},
@@ -28,14 +36,14 @@ vi.mock("react-i18next", () => ({
 
 const queryClient = new QueryClient()
 
-function renderChatRow(message: any) {
+function renderChatRow(message: any, isLast = false) {
 	return render(
 		<ExtensionStateContextProvider>
 			<QueryClientProvider client={queryClient}>
 				<ChatRowContent
 					message={message}
 					isExpanded={false}
-					isLast={false}
+					isLast={isLast}
 					isStreaming={false}
 					onToggleExpand={() => {}}
 					onSuggestionClick={() => {}}
@@ -98,5 +106,37 @@ describe("ChatRow - rate limit wait", () => {
 			"href",
 			"https://github.com/RooCodeInc/Roo-Code/issues/new?template=bug_report.yml",
 		)
+	})
+
+	it("shows provider-reported prompt processing progress while the request is active", () => {
+		renderChatRow(
+			{
+				type: "say",
+				say: "api_req_started",
+				ts: Date.now(),
+				partial: true,
+				text: JSON.stringify({ promptTokensProcessed: 512, promptTokensTotal: 1024 }),
+			},
+			true,
+		)
+
+		expect(screen.getByText("API Request - 512/1024 tokens - 50%")).toBeInTheDocument()
+	})
+
+	it("shows token usage and generation speed after the request completes", () => {
+		renderChatRow({
+			type: "say",
+			say: "api_req_started",
+			ts: Date.now(),
+			partial: false,
+			text: JSON.stringify({
+				cost: 0.001,
+				tokensIn: 100,
+				tokensOut: 20,
+				generationSpeedTokensPerSecond: 10,
+			}),
+		})
+
+		expect(screen.getByText("API Request - 100 in / 20 out - 10.0 tokens/s")).toBeInTheDocument()
 	})
 })

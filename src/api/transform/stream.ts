@@ -3,6 +3,8 @@ export type ApiStream = AsyncGenerator<ApiStreamChunk>
 export type ApiStreamChunk =
 	| ApiStreamTextChunk
 	| ApiStreamUsageChunk
+	| ApiStreamProcessingProgressChunk
+	| ApiStreamGenerationSpeedChunk
 	| ApiStreamReasoningChunk
 	| ApiStreamThinkingCompleteChunk
 	| ApiStreamGroundingChunk
@@ -63,6 +65,17 @@ export interface ApiStreamUsageChunk {
 	cacheReadTokens?: number
 	reasoningTokens?: number
 	totalCost?: number
+}
+
+export interface ApiStreamProcessingProgressChunk {
+	type: "processing_progress"
+	processedTokens: number
+	totalTokens: number
+}
+
+export interface ApiStreamGenerationSpeedChunk {
+	type: "generation_speed"
+	tokensPerSecond: number
 }
 
 export interface ApiStreamGroundingChunk {

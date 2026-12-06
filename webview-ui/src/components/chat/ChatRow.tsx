@@ -243,14 +243,16 @@ export const ChatRowContent = ({
 		vscode.postMessage({ type: "selectImages", context: "edit", messageTs: message.ts })
 	}, [message.ts])
 
-	const [cost, apiReqCancelReason, apiReqStreamingFailedMessage] = useMemo(() => {
+	const apiReqInfo = useMemo(() => {
 		if (message.text !== null && message.text !== undefined && message.say === "api_req_started") {
-			const info = safeJsonParse<ClineApiReqInfo>(message.text)
-			return [info?.cost, info?.cancelReason, info?.streamingFailedMessage]
+			return safeJsonParse<ClineApiReqInfo>(message.text)
 		}
 
-		return [undefined, undefined, undefined]
+		return undefined
 	}, [message.text, message.say])
+	const cost = apiReqInfo?.cost
+	const apiReqCancelReason = apiReqInfo?.cancelReason
+	const apiReqStreamingFailedMessage = apiReqInfo?.streamingFailedMessage
 
 	// When resuming task, last won't be api_req_failed but a resume_task
 	// message, so api_req_started will show loading spinner. That's why we just
@@ -319,6 +321,41 @@ export const ChatRowContent = ({
 			case "api_req_retry_delayed":
 				return []
 			case "api_req_started":
+				const processedTokens = apiReqInfo?.promptTokensProcessed ?? 0
+				const totalPromptTokens = apiReqInfo?.promptTokensTotal ?? 0
+				const hasPromptProgress =
+					typeof apiReqInfo?.promptTokensProcessed === "number" &&
+					typeof apiReqInfo.promptTokensTotal === "number" &&
+					totalPromptTokens > 0
+				const promptProgressPercent = hasPromptProgress
+					? Math.min(100, Math.max(0, Math.round((processedTokens / totalPromptTokens) * 100)))
+					: undefined
+				const inputTokens = apiReqInfo?.tokensIn ?? 0
+				const outputTokens = apiReqInfo?.tokensOut ?? 0
+				const generationSpeed = apiReqInfo?.generationSpeedTokensPerSecond ?? 0
+				const hasGenerationSummary =
+					typeof apiReqInfo?.tokensIn === "number" &&
+					typeof apiReqInfo.tokensOut === "number" &&
+					Number.isFinite(generationSpeed) &&
+					generationSpeed > 0
+				const apiRequestLabel =
+					cost !== undefined && hasGenerationSummary
+						? `${t("chat:apiRequest.title")} - ${t("chat:apiRequest.tokenSummary", {
+								input: inputTokens,
+								output: outputTokens,
+								speed: generationSpeed.toFixed(1),
+							})}`
+						: isLast && hasPromptProgress
+							? `${t("chat:apiRequest.title")} - ${t("chat:apiRequest.processingProgress", {
+									processed: processedTokens,
+									total: totalPromptTokens,
+									percent: promptProgressPercent,
+								})}`
+							: cost !== null && cost !== undefined
+								? t("chat:apiRequest.title")
+								: apiRequestFailedMessage
+									? t("chat:apiRequest.failed")
+									: t("chat:apiRequest.streaming")
 				const getIconSpan = (iconName: string, color: string) => (
 					<div
 						style={{
@@ -361,11 +398,11 @@ export const ChatRowContent = ({
 							</span>
 						)
 					) : cost !== null && cost !== undefined ? (
-						<span style={{ color: normalColor }}>{t("chat:apiRequest.title")}</span>
+						<span style={{ color: normalColor }}>{apiRequestLabel}</span>
 					) : apiRequestFailedMessage ? (
 						<span style={{ color: errorColor }}>{t("chat:apiRequest.failed")}</span>
 					) : (
-						<span style={{ color: normalColor }}>{t("chat:apiRequest.streaming")}</span>
+						<span style={{ color: normalColor }}>{apiRequestLabel}</span>
 					),
 				]
 			case "followup":
@@ -382,6 +419,7 @@ export const ChatRowContent = ({
 		message,
 		isMcpServerResponding,
 		apiReqCancelReason,
+		apiReqInfo,
 		cost,
 		apiRequestFailedMessage,
 		t,

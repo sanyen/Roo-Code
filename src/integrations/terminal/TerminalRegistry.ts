@@ -34,11 +34,16 @@ export class TerminalRegistry {
 		// should probably live elsewhere.
 
 		// Register handler for terminal close events to clean up temporary
-		// directories.
+		// directories and unblock any command waiting for shell integration.
 		const closeDisposable = vscode.window.onDidCloseTerminal((vsceTerminal) => {
-			const terminal = this.getTerminalByVSCETerminal(vsceTerminal)
+			const terminal = this.terminals.find((t) => t instanceof Terminal && t.terminal === vsceTerminal)
 
 			if (terminal) {
+				if (terminal.process) {
+					terminal.process.emit("terminal_closed")
+					terminal.shellExecutionComplete({ exitCode: vsceTerminal.exitStatus?.code })
+				}
+
 				ShellIntegrationManager.zshCleanupTmpDir(terminal.id)
 			}
 		})
@@ -94,22 +99,13 @@ export class TerminalRegistry {
 						return
 					}
 
-					if (!terminal.running) {
-						console.error(
-							"[TerminalRegistry] Shell execution end event received, but process is not running for terminal:",
-							{ terminalId: terminal?.id, command: process?.command, exitCode: e.exitCode },
-						)
-
-						terminal.busy = false
-						return
-					}
-
 					if (!process) {
 						console.error(
-							"[TerminalRegistry] Shell execution end event received on running terminal, but process is undefined:",
+							"[TerminalRegistry] Shell execution end event received, but process is undefined:",
 							{ terminalId: terminal.id, exitCode: e.exitCode },
 						)
 
+						terminal.busy = false
 						return
 					}
 

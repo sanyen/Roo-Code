@@ -1,10 +1,28 @@
 // npx vitest run src/integrations/terminal/__tests__/TerminalRegistry.spec.ts
 
+import { EventEmitter } from "events"
 import * as vscode from "vscode"
 import { Terminal } from "../Terminal"
 import { TerminalRegistry } from "../TerminalRegistry"
+import type { RooTerminalProcess } from "../types"
 
 const PAGER = process.platform === "win32" ? "" : "cat"
+
+class TestTerminalProcess extends EventEmitter implements RooTerminalProcess {
+	public command = ""
+	public isHot = false
+
+	public async run(_command: string): Promise<void> {}
+	public continue(): void {}
+	public abort(): void {}
+	public hasUnretrievedOutput(): boolean {
+		return false
+	}
+	public getUnretrievedOutput(): string {
+		return ""
+	}
+	public trimRetrievedOutput(): void {}
+}
 
 vi.mock("execa", () => ({
 	execa: vi.fn(),
@@ -121,6 +139,31 @@ describe("TerminalRegistry", () => {
 			} finally {
 				Terminal.setTerminalZshP10k(false)
 			}
+		})
+	})
+
+	describe("terminal closure", () => {
+		it("completes an active command when its VS Code terminal closes", () => {
+			let onClose: ((terminal: vscode.Terminal) => void) | undefined
+			vi.spyOn(vscode.window, "onDidCloseTerminal").mockImplementation((handler) => {
+				onClose = handler
+				return { dispose: vi.fn() }
+			})
+			TerminalRegistry.initialize()
+			const terminal = TerminalRegistry.createTerminal("/test/path", "vscode") as Terminal
+			const activeProcess = new TestTerminalProcess()
+			const terminalClosed = vi.fn()
+			const executionComplete = vi.fn()
+			activeProcess.on("terminal_closed", terminalClosed)
+			activeProcess.on("shell_execution_complete", executionComplete)
+			terminal.process = activeProcess
+			Object.defineProperty(terminal.terminal, "exitStatus", { value: { code: 0 } })
+
+			onClose?.(terminal.terminal)
+
+			expect(terminalClosed).toHaveBeenCalledOnce()
+			expect(executionComplete).toHaveBeenCalledWith({ exitCode: 0 })
+			expect(terminal.process).toBeUndefined()
 		})
 	})
 })

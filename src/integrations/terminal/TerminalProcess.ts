@@ -64,8 +64,10 @@ export class TerminalProcess extends BaseTerminalProcess {
 		}
 
 		// Create a promise that resolves when the stream becomes available
+		let streamAvailableTimeout: NodeJS.Timeout | undefined
 		const streamAvailable = new Promise<AsyncIterable<string>>((resolve, reject) => {
-			const timeoutId = setTimeout(() => {
+			streamAvailableTimeout = setTimeout(() => {
+				streamAvailableTimeout = undefined
 				// Remove event listener to prevent memory leaks
 				this.removeAllListeners("stream_available")
 
@@ -85,7 +87,8 @@ export class TerminalProcess extends BaseTerminalProcess {
 
 			// Clean up timeout if stream becomes available
 			this.once("stream_available", (stream: AsyncIterable<string>) => {
-				clearTimeout(timeoutId)
+				clearTimeout(streamAvailableTimeout)
+				streamAvailableTimeout = undefined
 				resolve(stream)
 			})
 		})
@@ -94,6 +97,10 @@ export class TerminalProcess extends BaseTerminalProcess {
 		const shellExecutionComplete = new Promise<ExitCodeDetails>((resolve) => {
 			this.once("shell_execution_complete", (details: ExitCodeDetails) => resolve(details))
 		})
+		const terminalClosed = new Promise<void>((resolve) => {
+			this.once("terminal_closed", resolve)
+		})
+		void terminalClosed.then(() => clearTimeout(streamAvailableTimeout))
 
 		// Execute command
 		const defaultWindowsShellProfile = vscode.workspace
@@ -125,11 +132,14 @@ export class TerminalProcess extends BaseTerminalProcess {
 
 		this.isHot = true
 
-		// Wait for stream to be available
-		let stream: AsyncIterable<string>
+		// Wait for stream to be available, unless the terminal exits first.
+		let stream: AsyncIterable<string> | undefined
 
 		try {
-			stream = await streamAvailable
+			stream = await Promise.race([
+				streamAvailable,
+				terminalClosed.then(() => undefined),
+			])
 		} catch (error) {
 			// Stream timeout or other error occurred
 			console.error("[Terminal Process] Stream error:", error.message)
@@ -147,6 +157,15 @@ export class TerminalProcess extends BaseTerminalProcess {
 			return
 		}
 
+		if (!stream) {
+			this.terminal.setActiveStream(undefined)
+			await shellExecutionComplete
+			this.stopHotTimer()
+			this.emit("completed", this.fullOutput)
+			this.emit("continue")
+			return
+		}
+
 		let preOutput = ""
 		let commandOutputStarted = false
 
@@ -160,8 +179,65 @@ export class TerminalProcess extends BaseTerminalProcess {
 		 * - OSC 633 ; E ; <commandline> [; <nonce>] ST - Explicitly set command line with optional nonce
 		 */
 
-		// Process stream data
-		for await (let data of stream) {
+		// Process stream data, but stop waiting if the terminal closes (for
+		// example, when the command is `exit`).
+		const iterator = stream[Symbol.asyncIterator]()
+		let terminalWasClosed = false
+
+		while (true) {
+			const nextResult = await new Promise<
+				{ result: IteratorResult<string> } | { terminalWasClosed: true }
+			>((resolve, reject) => {
+				let settled = false
+				const onTerminalClosed = () => {
+					settled = true
+					resolve({ terminalWasClosed: true })
+				}
+
+				this.once("terminal_closed", onTerminalClosed)
+				iterator.next().then(
+					(result) => {
+						if (settled) {
+							return
+						}
+
+						settled = true
+						this.removeListener("terminal_closed", onTerminalClosed)
+						resolve({ result })
+					},
+					(error: unknown) => {
+						if (settled) {
+							return
+						}
+
+						settled = true
+						this.removeListener("terminal_closed", onTerminalClosed)
+						reject(error)
+					},
+				)
+			})
+
+			if ("terminalWasClosed" in nextResult) {
+				terminalWasClosed = true
+				try {
+					const returnResult = iterator.return?.()
+					if (returnResult) {
+						void Promise.resolve(returnResult).catch((error) =>
+							console.error("[Terminal Process] Failed to close shell integration stream:", error),
+						)
+					}
+				} catch (error) {
+					console.error("[Terminal Process] Failed to close shell integration stream:", error)
+				}
+				break
+			}
+
+			if (nextResult.result.done) {
+				break
+			}
+
+			let data = nextResult.result.value
+
 			// Check for command output start marker
 			if (!commandOutputStarted) {
 				preOutput += data
@@ -207,7 +283,7 @@ export class TerminalProcess extends BaseTerminalProcess {
 		if (commandOutputStarted) {
 			// Emit any remaining output before completing
 			this.emitRemainingBufferIfListening()
-		} else {
+		} else if (!terminalWasClosed) {
 			const errorMsg =
 				"VSCE output start escape sequence (]633;C or ]133;C) not received, but the stream has started. Upstream VSCE Bug?"
 

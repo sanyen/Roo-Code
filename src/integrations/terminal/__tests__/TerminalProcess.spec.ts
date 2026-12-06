@@ -135,6 +135,29 @@ describe("TerminalProcess", () => {
 			consoleWarnSpy.mockRestore()
 		})
 
+		it("completes when the terminal closes before its output stream ends", async () => {
+			const stream: AsyncIterable<string> = {
+				[Symbol.asyncIterator]() {
+					return {
+						next: () => new Promise<IteratorResult<string>>(() => {}),
+						return: async () => ({ done: true, value: undefined }),
+					}
+				},
+			}
+
+			const completed = vi.fn()
+			terminalProcess.on("completed", completed)
+
+			const runPromise = terminalProcess.run("exit")
+			terminalProcess.emit("stream_available", stream)
+			await Promise.resolve()
+			terminalProcess.emit("shell_execution_complete", { exitCode: 0 })
+			terminalProcess.emit("terminal_closed")
+
+			await expect(runPromise).resolves.toBeUndefined()
+			expect(completed).toHaveBeenCalledWith("")
+		})
+
 		it("sets hot state for compiling commands", async () => {
 			let lines: string[] = []
 

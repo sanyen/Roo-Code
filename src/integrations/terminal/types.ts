@@ -48,6 +48,7 @@ export interface RooTerminalProcessEvents {
 	stream_available: [stream: AsyncIterable<string>]
 	shell_execution_started: [pid: number | undefined]
 	shell_execution_complete: [exitDetails: ExitCodeDetails]
+	terminal_closed: []
 	error: [error: Error]
 	no_shell_integration: [message: string]
 }

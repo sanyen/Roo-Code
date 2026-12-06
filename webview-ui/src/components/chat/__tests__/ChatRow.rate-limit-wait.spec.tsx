@@ -22,7 +22,7 @@ vi.mock("react-i18next", () => ({
 				return `${values?.processed}/${values?.total} tokens - ${values?.percent}%`
 			}
 			if (key === "chat:apiRequest.tokenSummary") {
-				return `${values?.input} in / ${values?.output} out - ${values?.speed} tks`
+				return `${values?.input} in / ${values?.output} out - ${values?.speed} tk/s`
 			}
 			return map[key] ?? key
 		},
@@ -137,7 +137,7 @@ describe("ChatRow - rate limit wait", () => {
 			}),
 		})
 
-		expect(screen.getByText("API Request - 100 in / 20 out - 10.0 tks")).toBeInTheDocument()
+		expect(screen.getByText("API Request - 100 in / 20 out - 10.0 tk/s")).toBeInTheDocument()
 	})
 
 	it("formats large input and output token counts compactly", () => {
@@ -154,6 +154,6 @@ describe("ChatRow - rate limit wait", () => {
 			}),
 		})
 
-		expect(screen.getByText("API Request - 123.4k in / 234.6k out - 10.0 tks")).toBeInTheDocument()
+		expect(screen.getByText("API Request - 123.4k in / 234.6k out - 10.0 tk/s")).toBeInTheDocument()
 	})
 })

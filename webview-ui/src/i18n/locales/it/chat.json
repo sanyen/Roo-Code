@@ -159,7 +159,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "Errore di connessione. Assicurati di avere una connessione Internet funzionante.",
 			"claudeCodeNotAuthenticated": "Devi accedere per utilizzare Claude Code. Vai su Impostazioni e clicca su \"Accedi a Claude Code\" per autenticarti."
-		}
+		},
+		"processingProgress": "Gettoni {{processed}}/{{total}} - {{percent}}%",
+		"tokenSummary": "{{input}} ingresso / {{output}} uscita - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "Checkpoint",
@@ -231,7 +233,12 @@
 		"expandOutput": "Espandi output",
 		"collapseOutput": "Comprimi output",
 		"expandManagement": "Espandi sezione gestione comandi",
-		"collapseManagement": "Comprimi sezione gestione comandi"
+		"collapseManagement": "Comprimi sezione gestione comandi",
+		"aiExplanation": "Spiegazione del comando AI",
+		"aiSuggestsApproval": "L'intelligenza artificiale suggerisce l'approvazione",
+		"aiSuggestsDenial": "L’intelligenza artificiale suggerisce la negazione",
+		"aiAutoApproved": "L'IA ha approvato automaticamente questo comando",
+		"aiAutoDenied": "L'IA ha negato automaticamente questo comando"
 	},
 	"response": "Risposta",
 	"arguments": "Argomenti",

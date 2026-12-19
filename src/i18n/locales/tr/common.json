@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Git deposu seçin",
+		"git_extension_missing": "Yerleşik Git uzantısı mevcut değil.",
+		"no_git_repositories": "Açık Git deposu bulunamadı.",
+		"no_staged_changes": "Bir taahhüt mesajı oluşturmadan önce aşama değişiklikleri.",
+		"api_configuration_missing": "API yapılandırması mevcut değil. Önce bir Roo Code API profili yapılandırın.",
+		"empty_response": "Yapılandırılmış model boş bir onaylama mesajı döndürdü.",
+		"generated": "Oluşturulan taahhüt mesajı.",
+		"failed": "Taahhüt mesajı oluşturulamadı: {{error}}"
 	}
 }

@@ -156,7 +156,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "कनेक्शन त्रुटि। सुनिश्चित करें कि आपके पास कार्यशील इंटरनेट कनेक्शन है।",
 			"claudeCodeNotAuthenticated": "Claude Code का उपयोग करने के लिए आपको साइन इन करना होगा। सेटिंग्स में जाएं और प्रमाणित करने के लिए \"Claude Code में साइन इन करें\" पर क्लिक करें।"
-		}
+		},
+		"processingProgress": "{{processed}}/{{total}} टोकन - {{percent}}%",
+		"tokenSummary": "{{input}} इन / {{output}} आउट - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "चेकपॉइंट",
@@ -231,7 +233,12 @@
 		"expandOutput": "आउटपुट का विस्तार करें",
 		"collapseOutput": "आउटपुट संक्षिप्त करें",
 		"expandManagement": "कमांड प्रबंधन अनुभाग का विस्तार करें",
-		"collapseManagement": "कमांड प्रबंधन अनुभाग संक्षिप्त करें"
+		"collapseManagement": "कमांड प्रबंधन अनुभाग संक्षिप्त करें",
+		"aiExplanation": "एआई कमांड स्पष्टीकरण",
+		"aiSuggestsApproval": "एआई अनुमोदन का सुझाव देता है",
+		"aiSuggestsDenial": "एआई इनकार का सुझाव देता है",
+		"aiAutoApproved": "एआई ने इस आदेश को स्वतः अनुमोदित कर दिया",
+		"aiAutoDenied": "AI ने इस आदेश को स्वतः अस्वीकृत कर दिया"
 	},
 	"response": "प्रतिक्रिया",
 	"arguments": "आर्ग्युमेंट्स",

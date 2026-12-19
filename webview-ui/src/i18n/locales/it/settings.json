@@ -266,7 +266,8 @@
 			"commandPlaceholder": "Inserisci prefisso comando (es. 'git ')",
 			"deniedCommandPlaceholder": "Inserisci prefisso comando da negare (es. 'rm -rf')",
 			"addButton": "Aggiungi",
-			"autoDenied": "I comandi con il prefisso `{{prefix}}` sono stati vietati dall'utente. Non aggirare questa restrizione eseguendo un altro comando."
+			"autoDenied": "I comandi con il prefisso `{{prefix}}` sono stati vietati dall'utente. Non aggirare questa restrizione eseguendo un altro comando.",
+			"removeButton": "Rimuovi"
 		},
 		"apiRequestLimit": {
 			"title": "Richieste massime",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Esegui automaticamente richieste fino a questi limiti prima di chiedere l'approvazione per continuare."
+		},
+		"llm": {
+			"title": "Revisione dei comandi dell'IA",
+			"enabled": "Spiega i comandi con un profilo AI",
+			"description": "Invia comandi che richiedono l'approvazione (inclusi eventuali argomenti sensibili) al provider API selezionato, il che potrebbe comportare costi o ritardare l'approvazione. La spiegazione del recensore viene mostrata in chat; i comandi richiedono comunque la tua approvazione a meno che l'approvazione dell'IA non sia abilitata separatamente.",
+			"profile": "Esamina il profilo API",
+			"noProfile": "Seleziona un profilo API",
+			"allowDecision": "Lascia che l'IA approvi o neghi i comandi",
+			"allowDecisionDescription": "Chiedi al revisore AI un verdetto di approvazione. Quando nessuna delle azioni automatiche è selezionata, il suo verdetto viene mostrato come suggerimento e tu decidi se eseguire il comando.",
+			"autoApprove": "Approvazione automatica",
+			"autoApproveDescription": "Esegui automaticamente i comandi quando il revisore AI consiglia l'approvazione.",
+			"autoDeny": "Negazione automatica",
+			"autoDenyDescription": "Blocca automaticamente i comandi quando il revisore AI consiglia il rifiuto. La spiegazione del revisore viene trasmessa all'IA principale.",
+			"instructions": "Rivedere le istruzioni",
+			"instructionsPlaceholder": "Ad esempio: negare comandi che installano pacchetti o modificano file all'esterno dell'area di lavoro."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "Strumenti aggiornati con successo",
 			"refreshError": "Impossibile aggiornare gli strumenti",
 			"toolParameters": "Parametri"
+		},
+		"commitMessage": {
+			"name": "Commetti la generazione del messaggio",
+			"modelLabel": "Modello",
+			"modelDescription": "Scegli un profilo API salvato per la generazione del messaggio di commit. Lascialo impostato sul profilo attivo per seguire la selezione corrente.",
+			"activeProfile": "Utilizza profilo attivo ({{profileName}})",
+			"activeProfileFallback": "Utilizza profilo attivo"
 		}
 	},
 	"promptCaching": {

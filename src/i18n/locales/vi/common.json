@@ -235,5 +235,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Chọn kho lưu trữ Git",
+		"git_extension_missing": "Tiện ích mở rộng Git tích hợp không khả dụng.",
+		"no_git_repositories": "Không tìm thấy kho Git mở nào.",
+		"no_staged_changes": "Giai đoạn thay đổi trước khi tạo thông báo cam kết.",
+		"api_configuration_missing": "Không có cấu hình API nào có sẵn. Trước tiên hãy định cấu hình cấu hình API mã Roo.",
+		"empty_response": "Mô hình được định cấu hình trả về một thông báo cam kết trống.",
+		"generated": "Thông báo cam kết được tạo.",
+		"failed": "Không tạo được thông báo cam kết: {{error}}"
 	}
 }

@@ -24,5 +24,12 @@
 		"invalidImageData": "प्रतिक्रिया में अमान्य छवि डेटा",
 		"invalidImageFormat": "अमान्य छवि प्रारूप प्राप्त हुआ",
 		"unknownError": "एक अज्ञात त्रुटि हुई"
+	},
+	"commandReview": {
+		"result": "एआई कमांड समीक्षा{{decisionLabel}}: {{explanation}}",
+		"denied": "AI समीक्षक ने इस आदेश का खंडन किया: {{explanation}}",
+		"failed": "एआई कमांड समीक्षा विफल रही. आदेश को अभी भी आपकी स्वीकृति की आवश्यकता है. {{message}}",
+		"profileRequired": "एआई कमांड समीक्षा के लिए एक एपीआई प्रोफ़ाइल चुनें।",
+		"profileUnavailable": "चयनित AI कमांड समीक्षा प्रोफ़ाइल अनुपलब्ध है।"
 	}
 }

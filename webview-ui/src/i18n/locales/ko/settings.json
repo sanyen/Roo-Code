@@ -266,7 +266,8 @@
 			"commandPlaceholder": "명령 접두사 입력(예: 'git ')",
 			"deniedCommandPlaceholder": "거부할 명령 접두사 입력(예: 'rm -rf')",
 			"addButton": "추가",
-			"autoDenied": "접두사 `{{prefix}}`를 가진 명령어는 사용자에 의해 금지되었습니다. 다른 명령어를 실행하여 이 제한을 우회하지 마세요."
+			"autoDenied": "접두사 `{{prefix}}`를 가진 명령어는 사용자에 의해 금지되었습니다. 다른 명령어를 실행하여 이 제한을 우회하지 마세요.",
+			"removeButton": "제거"
 		},
 		"apiRequestLimit": {
 			"title": "최대 요청 수",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "이러한 한도까지 자동으로 요청을 수행한 후, 계속 진행하기 위한 승인을 요청합니다."
+		},
+		"llm": {
+			"title": "AI 명령 검토",
+			"enabled": "AI 프로필로 명령 설명",
+			"description": "승인이 필요한 명령(민감한 인수 포함)을 선택한 API 공급자에게 보냅니다. 이 경우 비용이 발생하거나 승인이 지연될 수 있습니다. 리뷰어의 설명이 채팅에 표시됩니다. AI 승인이 별도로 활성화되지 않는 한 명령에는 여전히 승인이 필요합니다.",
+			"profile": "API 프로필 검토",
+			"noProfile": "API 프로필 선택",
+			"allowDecision": "AI가 명령을 승인하거나 거부하도록 허용",
+			"allowDecisionDescription": "AI 검토자에게 승인 판정을 요청하세요. 자동 작업을 모두 선택하지 않으면 해당 결과가 제안으로 표시되며 명령을 실행할지 여부를 결정합니다.",
+			"autoApprove": "자동 승인",
+			"autoApproveDescription": "AI 검토자가 승인을 권장하면 자동으로 명령을 실행합니다.",
+			"autoDeny": "자동 거부",
+			"autoDenyDescription": "AI 검토자가 거부를 권장하면 명령을 자동으로 차단합니다. 리뷰어 설명은 메인 AI로 다시 전달됩니다.",
+			"instructions": "지침 검토",
+			"instructionsPlaceholder": "예를 들어 작업 영역 외부에서 패키지를 설치하거나 파일을 수정하는 명령을 거부합니다."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "도구가 성공적으로 새로고침되었습니다",
 			"refreshError": "도구 새로고침에 실패했습니다",
 			"toolParameters": "매개변수"
+		},
+		"commitMessage": {
+			"name": "메시지 생성 커밋",
+			"modelLabel": "모델",
+			"modelDescription": "커밋 메시지 생성을 위해 저장된 API 프로필을 선택합니다. 현재 선택을 따르려면 이 설정을 활성 프로필로 그대로 둡니다.",
+			"activeProfile": "활성 프로필 사용({{profileName}})",
+			"activeProfileFallback": "활성 프로필 사용"
 		}
 	},
 	"promptCaching": {

@@ -24,5 +24,12 @@
 		"invalidImageData": "응답에 잘못된 이미지 데이터가 있습니다",
 		"invalidImageFormat": "잘못된 이미지 형식을 받았습니다",
 		"unknownError": "알 수 없는 오류가 발생했습니다"
+	},
+	"commandReview": {
+		"result": "AI 명령 검토{{decisionLabel}}: {{explanation}}",
+		"denied": "AI 검토자가 이 명령을 거부했습니다: {{explanation}}",
+		"failed": "AI 명령 검토에 실패했습니다. 명령을 실행하려면 여전히 승인이 필요합니다. {{message}}",
+		"profileRequired": "AI 명령 검토를 위한 API 프로필을 선택합니다.",
+		"profileUnavailable": "선택한 AI 명령 검토 프로필을 사용할 수 없습니다."
 	}
 }

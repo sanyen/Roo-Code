@@ -24,5 +24,12 @@
 		"invalidImageData": "Données d'image non valides dans la réponse",
 		"invalidImageFormat": "Format d'image non valide reçu",
 		"unknownError": "Une erreur inconnue s'est produite"
+	},
+	"commandReview": {
+		"result": "Examen des commandes AI{{decisionLabel}} : {{explanation}}",
+		"denied": "L'examinateur de l'IA a refusé cette commande : {{explanation}}",
+		"failed": "L'examen des commandes de l'IA a échoué. La commande nécessite toujours votre approbation. {{message}}",
+		"profileRequired": "Sélectionnez un profil API pour l'examen des commandes AI.",
+		"profileUnavailable": "Le profil de révision des commandes AI sélectionné n'est pas disponible."
 	}
 }

@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Wybierz repozytorium Git",
+		"git_extension_missing": "Wbudowane rozszerzenie Git nie jest dostępne.",
+		"no_git_repositories": "Nie znaleziono otwartych repozytoriów Git.",
+		"no_staged_changes": "Zmiany etapu przed wygenerowaniem komunikatu zatwierdzenia.",
+		"api_configuration_missing": "Nie jest dostępna żadna konfiguracja interfejsu API. Najpierw skonfiguruj profil API Roo Code.",
+		"empty_response": "Skonfigurowany model zwrócił pusty komunikat zatwierdzenia.",
+		"generated": "Wygenerowano komunikat zatwierdzenia.",
+		"failed": "Nie udało się wygenerować komunikatu zatwierdzenia: {{error}}"
 	}
 }

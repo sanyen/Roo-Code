@@ -24,5 +24,12 @@
 		"invalidImageData": "响应中的图像数据无效",
 		"invalidImageFormat": "收到的图像格式无效",
 		"unknownError": "发生未知错误"
+	},
+	"commandReview": {
+		"result": "AI command review{{decisionLabel}}: {{explanation}}",
+		"denied": "AI审阅者拒绝了此命令：{{explanation}}",
+		"failed": "AI command review failed. The command still requires your approval. {{message}}",
+		"profileRequired": "Select an API profile for AI command review.",
+		"profileUnavailable": "所选的 AI 命令审核配置文件不可用。"
 	}
 }

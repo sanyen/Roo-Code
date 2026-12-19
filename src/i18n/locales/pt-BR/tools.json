@@ -24,5 +24,12 @@
 		"invalidImageData": "Dados de imagem inválidos na resposta",
 		"invalidImageFormat": "Formato de imagem inválido recebido",
 		"unknownError": "Ocorreu um erro desconhecido"
+	},
+	"commandReview": {
+		"result": "Revisão do comando AI{{decisionLabel}}: {{explanation}}",
+		"denied": "O revisor de IA negou este comando: {{explanation}}",
+		"failed": "A revisão do comando AI falhou. O comando ainda requer sua aprovação. {{message}}",
+		"profileRequired": "Selecione um perfil de API para revisão do comando AI.",
+		"profileUnavailable": "O perfil de revisão do comando AI selecionado não está disponível."
 	}
 }

@@ -274,7 +274,8 @@
 			"commandPlaceholder": "輸入命令前綴（例如 'git '）",
 			"deniedCommandPlaceholder": "輸入要拒絕的命令前綴（例如 'rm -rf'）",
 			"addButton": "新增",
-			"autoDenied": "前綴為 `{{prefix}}` 的命令已被使用者禁止。請勿透過執行其他命令來繞過此限制。"
+			"autoDenied": "前綴為 `{{prefix}}` 的命令已被使用者禁止。請勿透過執行其他命令來繞過此限制。",
+			"removeButton": "刪除"
 		},
 		"apiRequestLimit": {
 			"title": "請求次數上限",
@@ -289,7 +290,22 @@
 		},
 		"toggleAriaLabel": "切換自動核准狀態",
 		"disabledAriaLabel": "自動核准已停用 - 請先選取下方選項",
-		"selectOptionsFirst": "請先選取下方至少一個選項以啟用自動核准"
+		"selectOptionsFirst": "請先選取下方至少一個選項以啟用自動核准",
+		"llm": {
+			"title": "AI命令回顧",
+			"enabled": "用 AI 設定檔解釋命令",
+			"description": "將需要批准的命令（包括任何敏感參數）發送到選定的 API 提供者，這可能會產生費用或延遲批准。評論者的解釋顯示在聊天中；除非單獨啟用 AI 批准，否則命令仍然需要您的批准。",
+			"profile": "查看API設定檔",
+			"noProfile": "選擇 API 設定檔",
+			"allowDecision": "讓 AI 批准或拒絕命令",
+			"allowDecisionDescription": "向 AI 評審員請求批准決定。當兩個自動操作均未選擇時，其結論將顯示為建議，您可以決定是否執行該命令。",
+			"autoApprove": "自動批准",
+			"autoApproveDescription": "當 AI 審閱者建議批准時自動執行命令。",
+			"autoDeny": "自動拒絕",
+			"autoDenyDescription": "當 AI 審閱者建議拒絕時，自動阻止命令。審稿人的解釋傳回主AI。",
+			"instructions": "查看說明",
+			"instructionsPlaceholder": "例如：拒絕在工作區之外安裝軟體包或修改檔案的命令。"
+		}
 	},
 	"providers": {
 		"providerDocumentation": "{{provider}} 說明文件",
@@ -823,6 +839,13 @@
 			"refreshSuccess": "工具重新整理成功",
 			"refreshError": "工具重新整理失敗",
 			"toolParameters": "參數"
+		},
+		"commitMessage": {
+			"name": "提交訊息生成",
+			"modelLabel": "型號",
+			"modelDescription": "選擇已儲存的 API 設定檔以產生提交訊息。將此設定保留為活動設定檔以遵循您目前的選擇。",
+			"activeProfile": "使用活動設定檔 ({{profileName}})",
+			"activeProfileFallback": "使用活動設定檔"
 		}
 	},
 	"promptCaching": {

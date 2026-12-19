@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Selecteer een Git-opslagplaats",
+		"git_extension_missing": "De ingebouwde Git-extensie is niet beschikbaar.",
+		"no_git_repositories": "Er zijn geen open Git-opslagplaatsen gevonden.",
+		"no_staged_changes": "Fasewijzigingen voordat een commit-bericht wordt gegenereerd.",
+		"api_configuration_missing": "Er is geen API-configuratie beschikbaar. Configureer eerst een Roo Code API-profiel.",
+		"empty_response": "Het geconfigureerde model heeft een leeg commit-bericht geretourneerd.",
+		"generated": "Commit-bericht gegenereerd.",
+		"failed": "Kan commit-bericht niet genereren: {{error}}"
 	}
 }

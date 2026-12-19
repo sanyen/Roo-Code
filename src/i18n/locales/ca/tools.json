@@ -24,5 +24,12 @@
 		"invalidImageData": "Dades d'imatge no vàlides en la resposta",
 		"invalidImageFormat": "Format d'imatge no vàlid rebut",
 		"unknownError": "S'ha produït un error desconegut"
+	},
+	"commandReview": {
+		"result": "Revisió de la comanda de l'IA{{decisionLabel}}: {{explanation}}",
+		"denied": "El revisor de l'IA ha denegat aquesta ordre: {{explanation}}",
+		"failed": "La revisió de la comanda de l'IA ha fallat. L'ordre encara requereix la vostra aprovació. {{message}}",
+		"profileRequired": "Seleccioneu un perfil d'API per a la revisió d'ordres d'IA.",
+		"profileUnavailable": "El perfil de revisió d'ordres d'AI seleccionat no està disponible."
 	}
 }

@@ -27,5 +27,12 @@
 		"invalidImageData": "Data gambar tidak valid dalam respons",
 		"invalidImageFormat": "Format gambar tidak valid diterima",
 		"unknownError": "Terjadi kesalahan yang tidak diketahui"
+	},
+	"commandReview": {
+		"result": "Tinjauan perintah AI{{decisionLabel}}: {{explanation}}",
+		"denied": "Peninjau AI menolak perintah ini: {{explanation}}",
+		"failed": "Tinjauan perintah AI gagal. Perintah tersebut masih memerlukan persetujuan Anda. {{message}}",
+		"profileRequired": "Pilih profil API untuk tinjauan perintah AI.",
+		"profileUnavailable": "Profil tinjauan perintah AI yang dipilih tidak tersedia."
 	}
 }

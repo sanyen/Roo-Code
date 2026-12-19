@@ -178,7 +178,9 @@
 			"connection": "連線錯誤。請確保您有可用的網際網路連線。",
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"claudeCodeNotAuthenticated": "您需要登入才能使用 Claude Code。前往設定並點選「登入 Claude Code」以進行驗證。"
-		}
+		},
+		"processingProgress": "{{processed}}/{{total}} 代幣 - {{percent}}%",
+		"tokenSummary": "{{input}} 輸入 / {{output}} 輸出 - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "檢查點",
@@ -277,7 +279,12 @@
 		"expandOutput": "展開輸出",
 		"collapseOutput": "摺疊輸出",
 		"expandManagement": "展開命令管理部分",
-		"collapseManagement": "摺疊命令管理部分"
+		"collapseManagement": "摺疊命令管理部分",
+		"aiExplanation": "AI命令解釋",
+		"aiSuggestsApproval": "AI建議批准",
+		"aiSuggestsDenial": "AI建議否認",
+		"aiAutoApproved": "AI自動批准此命令",
+		"aiAutoDenied": "AI自動拒絕該指令"
 	},
 	"response": "回應",
 	"arguments": "參數",

@@ -266,7 +266,8 @@
 			"commandPlaceholder": "Komut öneki girin (örn. 'git ')",
 			"deniedCommandPlaceholder": "Reddetmek için komut öneki girin (örn. 'rm -rf')",
 			"addButton": "Ekle",
-			"autoDenied": "`{{prefix}}` önekli komutlar kullanıcı tarafından yasaklandı. Başka bir komut çalıştırarak bu kısıtlamayı aşma."
+			"autoDenied": "`{{prefix}}` önekli komutlar kullanıcı tarafından yasaklandı. Başka bir komut çalıştırarak bu kısıtlamayı aşma.",
+			"removeButton": "Kaldır"
 		},
 		"apiRequestLimit": {
 			"title": "Maksimum İstek",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Bu sınırlara ulaşana kadar otomatik olarak istekleri yap, sonrasında devam etmek için onay iste."
+		},
+		"llm": {
+			"title": "AI Komut İncelemesi",
+			"enabled": "Komutları yapay zeka profiliyle açıklayın",
+			"description": "Onay gerektiren (hassas argümanlar dahil) komutları seçilen API sağlayıcısına gönderir; bu, maliyete veya onay gecikmesine neden olabilir. İncelemeyi yapan kişinin açıklaması sohbette gösterilir; AI onayı ayrıca etkinleştirilmediği sürece komutlar yine de onayınızı gerektirir.",
+			"profile": "API profilini inceleyin",
+			"noProfile": "Bir API profili seçin",
+			"allowDecision": "Yapay zekanın komutları onaylamasına veya reddetmesine izin ver",
+			"allowDecisionDescription": "AI incelemecisinden bir onay kararı isteyin. Her iki otomatik eylem de seçilmediğinde, kararı öneri olarak gösterilir ve komutu çalıştırıp çalıştırmayacağınıza siz karar verirsiniz.",
+			"autoApprove": "Otomatik onayla",
+			"autoApproveDescription": "Yapay zeka incelemecisi onay önerdiğinde komutları otomatik olarak çalıştırın.",
+			"autoDeny": "Otomatik reddet",
+			"autoDenyDescription": "AI incelemecisi reddetmeyi önerdiğinde komutları otomatik olarak engelleyin. Gözden geçirenin açıklaması ana yapay zekaya geri iletilir.",
+			"instructions": "Talimatları inceleyin",
+			"instructionsPlaceholder": "Örneğin: paketleri yükleyen veya çalışma alanı dışındaki dosyaları değiştiren komutları reddedin."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "Araçlar başarıyla yenilendi",
 			"refreshError": "Araçlar yenilenemedi",
 			"toolParameters": "Parametreler"
+		},
+		"commitMessage": {
+			"name": "Mesaj oluşturmayı taahhüt et",
+			"modelLabel": "Modeli",
+			"modelDescription": "Taahhüt mesajı oluşturmak için kayıtlı bir API profili seçin. Geçerli seçiminizi takip etmek için bu ayarı etkin profile bırakın.",
+			"activeProfile": "Etkin profili kullan ({{profileName}})",
+			"activeProfileFallback": "Etkin profili kullan"
 		}
 	},
 	"promptCaching": {

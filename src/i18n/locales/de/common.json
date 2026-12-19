@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Wählen Sie ein Git-Repository aus",
+		"git_extension_missing": "Die integrierte Git-Erweiterung ist nicht verfügbar.",
+		"no_git_repositories": "Es wurden keine offenen Git-Repositorys gefunden.",
+		"no_staged_changes": "Führen Sie Änderungen durch, bevor Sie eine Commit-Nachricht generieren.",
+		"api_configuration_missing": "Es ist keine API-Konfiguration verfügbar. Konfigurieren Sie zunächst ein Roo-Code-API-Profil.",
+		"empty_response": "Das konfigurierte Modell hat eine leere Commit-Nachricht zurückgegeben.",
+		"generated": "Commit-Nachricht generiert.",
+		"failed": "Festschreibungsnachricht konnte nicht generiert werden: {{error}}"
 	}
 }

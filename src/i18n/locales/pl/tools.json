@@ -24,5 +24,12 @@
 		"invalidImageData": "Nieprawidłowe dane obrazu w odpowiedzi",
 		"invalidImageFormat": "Otrzymano nieprawidłowy format obrazu",
 		"unknownError": "Wystąpił nieznany błąd"
+	},
+	"commandReview": {
+		"result": "Przegląd poleceń AI{{decisionLabel}}: {{explanation}}",
+		"denied": "Recenzent AI odrzucił to polecenie: {{explanation}}",
+		"failed": "Przegląd poleceń AI nie powiódł się. Polecenie nadal wymaga Twojej zgody. {{message}}",
+		"profileRequired": "Wybierz profil API do przeglądu poleceń AI.",
+		"profileUnavailable": "Wybrany profil przeglądu poleceń AI jest niedostępny."
 	}
 }

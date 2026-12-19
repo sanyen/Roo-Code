@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "एक Git रिपॉजिटरी चुनें",
+		"git_extension_missing": "अंतर्निहित Git एक्सटेंशन उपलब्ध नहीं है.",
+		"no_git_repositories": "कोई खुली Git रिपॉजिटरी नहीं मिली.",
+		"no_staged_changes": "प्रतिबद्ध संदेश उत्पन्न करने से पहले चरण बदलता है।",
+		"api_configuration_missing": "कोई API कॉन्फ़िगरेशन उपलब्ध नहीं है. पहले एक Roo Code API प्रोफ़ाइल कॉन्फ़िगर करें।",
+		"empty_response": "कॉन्फ़िगर किए गए मॉडल ने एक खाली प्रतिबद्ध संदेश लौटाया।",
+		"generated": "प्रतिबद्ध संदेश उत्पन्न हुआ.",
+		"failed": "प्रतिबद्ध संदेश उत्पन्न करने में विफल: {{error}}"
 	}
 }

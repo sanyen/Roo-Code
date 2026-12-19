@@ -266,7 +266,8 @@
 			"commandPlaceholder": "Voer commando-prefix in (bijv. 'git ')",
 			"deniedCommandPlaceholder": "Voer te weigeren commando-prefix in (bijv. 'rm -rf')",
 			"addButton": "Toevoegen",
-			"autoDenied": "Commando's met het prefix `{{prefix}}` zijn verboden door de gebruiker. Omzeil deze beperking niet door een ander commando uit te voeren."
+			"autoDenied": "Commando's met het prefix `{{prefix}}` zijn verboden door de gebruiker. Omzeil deze beperking niet door een ander commando uit te voeren.",
+			"removeButton": "Verwijderen"
 		},
 		"apiRequestLimit": {
 			"title": "Maximale verzoeken",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Automatisch verzoeken indienen tot aan deze limieten voordat om goedkeuring wordt gevraagd om door te gaan."
+		},
+		"llm": {
+			"title": "AI-opdrachtbeoordeling",
+			"enabled": "Leg opdrachten uit met een AI-profiel",
+			"description": "Stuurt opdrachten die goedkeuring vereisen (inclusief eventuele gevoelige argumenten) naar de geselecteerde API-provider, wat kosten met zich mee kan brengen of de goedkeuring kan vertragen. De uitleg van de recensent wordt getoond in de chat; opdrachten vereisen nog steeds uw goedkeuring, tenzij AI-goedkeuring afzonderlijk is ingeschakeld.",
+			"profile": "Controleer het API-profiel",
+			"noProfile": "Selecteer een API-profiel",
+			"allowDecision": "Laat AI opdrachten goedkeuren of weigeren",
+			"allowDecisionDescription": "Vraag de AI-recensent om een goedkeuringsoordeel. Als geen van beide automatische acties is geselecteerd, wordt het oordeel ervan als suggestie weergegeven en beslist u of u de opdracht wilt uitvoeren.",
+			"autoApprove": "Automatisch goedkeuren",
+			"autoApproveDescription": "Voer automatisch opdrachten uit wanneer de AI-reviewer goedkeuring aanbeveelt.",
+			"autoDeny": "Automatisch weigeren",
+			"autoDenyDescription": "Blokkeer automatisch opdrachten wanneer de AI-recensent afwijzing aanbeveelt. De uitleg van de recensent wordt teruggestuurd naar de hoofd-AI.",
+			"instructions": "Bekijk de instructies",
+			"instructionsPlaceholder": "Bijvoorbeeld: weiger opdrachten die pakketten installeren of bestanden wijzigen buiten de werkruimte."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "Tools succesvol vernieuwd",
 			"refreshError": "Fout bij vernieuwen van tools",
 			"toolParameters": "Parameters"
+		},
+		"commitMessage": {
+			"name": "Het genereren van commit-berichten",
+			"modelLabel": "Model",
+			"modelDescription": "Kies een opgeslagen API-profiel voor het genereren van commit-berichten. Laat deze ingesteld op het actieve profiel om uw huidige selectie te volgen.",
+			"activeProfile": "Actief profiel gebruiken ({{profileName}})",
+			"activeProfileFallback": "Gebruik actief profiel"
 		}
 	},
 	"promptCaching": {

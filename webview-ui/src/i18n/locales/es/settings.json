@@ -264,7 +264,10 @@
 			"commandPlaceholder": "Ingrese prefijo de comando (ej. 'git ')",
 			"deniedCommandPlaceholder": "Ingrese prefijo de comando a denegar (ej. 'rm -rf')",
 			"addButton": "Añadir",
-			"autoDenied": "Los comandos con el prefijo `{{prefix}}` han sido prohibidos por el usuario. No eludes esta restricción ejecutando otro comando."
+			"autoDenied": "Los comandos con el prefijo `{{prefix}}` han sido prohibidos por el usuario. No eludes esta restricción ejecutando otro comando.",
+			"deniedCommandMessageLabel": "Guía para comandos bloqueados",
+			"deniedCommandMessagePlaceholder": "Guía opcional para el modelo cuando este comando está bloqueado.",
+			"removeButton": "Quitar"
 		},
 		"apiRequestLimit": {
 			"title": "Solicitudes máximas",
@@ -277,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Realizar automáticamente solicitudes hasta estos límites antes de pedir aprobación para continuar."
+		},
+		"llm": {
+			"title": "Revisión del comando AI",
+			"enabled": "Explica comandos con un perfil de IA",
+			"description": "Envía comandos que requieren aprobación (incluido cualquier argumento confidencial) al proveedor de API seleccionado, lo que puede generar costos o retrasar la aprobación. La explicación del revisor se muestra en el chat; Los comandos aún requieren su aprobación a menos que la aprobación de AI esté habilitada por separado.",
+			"profile": "Revisar el perfil API",
+			"noProfile": "Seleccione un perfil API",
+			"allowDecision": "Deje que la IA apruebe o rechace comandos",
+			"allowDecisionDescription": "Pídale al revisor de IA un veredicto de aprobación. Cuando no se selecciona ninguna acción automática, su veredicto se muestra como una sugerencia y usted decide si ejecutar el comando.",
+			"autoApprove": "Aprobación automática",
+			"autoApproveDescription": "Ejecute comandos automáticamente cuando el revisor de IA recomiende su aprobación.",
+			"autoDeny": "Denegación automática",
+			"autoDenyDescription": "Bloquee automáticamente los comandos cuando el revisor de IA recomiende rechazarlos. La explicación del revisor se devuelve a la IA principal.",
+			"instructions": "Revisar instrucciones",
+			"instructionsPlaceholder": "Por ejemplo: denegar comandos que instalen paquetes o modifiquen archivos fuera del espacio de trabajo."
 		}
 	},
 	"providers": {
@@ -811,6 +829,13 @@
 			"refreshSuccess": "Herramientas actualizadas correctamente",
 			"refreshError": "Error al actualizar las herramientas",
 			"toolParameters": "Parámetros"
+		},
+		"commitMessage": {
+			"name": "Confirmar generación de mensajes",
+			"modelLabel": "modelo",
+			"modelDescription": "Elija un perfil de API guardado para la generación de mensajes de confirmación. Deje esto configurado en el perfil activo para seguir su selección actual.",
+			"activeProfile": "Usar perfil activo ({{profileName}})",
+			"activeProfileFallback": "Usar perfil activo"
 		}
 	},
 	"promptCaching": {

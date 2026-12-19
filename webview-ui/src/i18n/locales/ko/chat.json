@@ -156,7 +156,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "연결 오류입니다. 인터넷 연결이 제대로 작동하는지 확인하세요.",
 			"claudeCodeNotAuthenticated": "Claude Code를 사용하려면 로그인해야 합니다. 설정으로 이동하여 \"Claude Code에 로그인\"을 클릭하여 인증하세요."
-		}
+		},
+		"processingProgress": "{{processed}}/{{total}} 토큰 - {{percent}}%",
+		"tokenSummary": "{{input}} 입력 / {{output}} 출력 - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "체크포인트",
@@ -231,7 +233,12 @@
 		"expandOutput": "출력 확장",
 		"collapseOutput": "출력 축소",
 		"expandManagement": "명령 관리 섹션 확장",
-		"collapseManagement": "명령 관리 섹션 축소"
+		"collapseManagement": "명령 관리 섹션 축소",
+		"aiExplanation": "AI 명령어 설명",
+		"aiSuggestsApproval": "AI가 승인을 제안합니다.",
+		"aiSuggestsDenial": "AI가 거부 제안",
+		"aiAutoApproved": "AI가 이 명령을 자동 승인했습니다.",
+		"aiAutoDenied": "AI가 이 명령을 자동 거부했습니다."
 	},
 	"response": "응답",
 	"arguments": "인수",

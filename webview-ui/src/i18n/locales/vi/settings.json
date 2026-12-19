@@ -266,7 +266,8 @@
 			"commandPlaceholder": "Nhập tiền tố lệnh (ví dụ: 'git ')",
 			"deniedCommandPlaceholder": "Nhập tiền tố lệnh để từ chối (ví dụ: 'rm -rf')",
 			"addButton": "Thêm",
-			"autoDenied": "Các lệnh có tiền tố `{{prefix}}` đã bị người dùng cấm. Đừng vượt qua hạn chế này bằng cách chạy lệnh khác."
+			"autoDenied": "Các lệnh có tiền tố `{{prefix}}` đã bị người dùng cấm. Đừng vượt qua hạn chế này bằng cách chạy lệnh khác.",
+			"removeButton": "Xóa"
 		},
 		"apiRequestLimit": {
 			"title": "Số lượng yêu cầu tối đa",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Tự động thực hiện các yêu cầu lên đến các giới hạn này trước khi xin phê duyệt để tiếp tục."
+		},
+		"llm": {
+			"title": "Đánh giá lệnh AI",
+			"enabled": "Giải thích các lệnh bằng hồ sơ AI",
+			"description": "Gửi các lệnh yêu cầu phê duyệt (bao gồm mọi đối số nhạy cảm) đến nhà cung cấp API đã chọn. Việc này có thể phát sinh chi phí hoặc trì hoãn việc phê duyệt. Lời giải thích của người đánh giá được hiển thị trong cuộc trò chuyện; các lệnh vẫn yêu cầu sự chấp thuận của bạn trừ khi tính năng phê duyệt AI được kích hoạt riêng.",
+			"profile": "Xem lại hồ sơ API",
+			"noProfile": "Chọn cấu hình API",
+			"allowDecision": "Để AI phê duyệt hoặc từ chối lệnh",
+			"allowDecisionDescription": "Hãy hỏi người đánh giá AI để đưa ra phán quyết phê duyệt. Khi không có hành động tự động nào được chọn, phán quyết của hành động đó sẽ được hiển thị dưới dạng đề xuất và bạn quyết định có chạy lệnh hay không.",
+			"autoApprove": "Tự động phê duyệt",
+			"autoApproveDescription": "Tự động chạy lệnh khi người đánh giá AI đề xuất phê duyệt.",
+			"autoDeny": "Tự động từ chối",
+			"autoDenyDescription": "Tự động chặn lệnh khi người đánh giá AI đề xuất từ chối. Lời giải thích của người đánh giá được chuyển lại cho AI chính.",
+			"instructions": "Xem lại hướng dẫn",
+			"instructionsPlaceholder": "Ví dụ: từ chối các lệnh cài đặt gói hoặc sửa đổi tệp bên ngoài không gian làm việc."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "Làm mới công cụ thành công",
 			"refreshError": "Không thể làm mới công cụ",
 			"toolParameters": "Thông số"
+		},
+		"commitMessage": {
+			"name": "Cam kết tạo tin nhắn",
+			"modelLabel": "người mẫu",
+			"modelDescription": "Chọn cấu hình API đã lưu để tạo thông báo cam kết. Để cài đặt này cho cấu hình đang hoạt động để thực hiện theo lựa chọn hiện tại của bạn.",
+			"activeProfile": "Sử dụng hồ sơ hoạt động ({{profileName}})",
+			"activeProfileFallback": "Sử dụng hồ sơ hoạt động"
 		}
 	},
 	"promptCaching": {

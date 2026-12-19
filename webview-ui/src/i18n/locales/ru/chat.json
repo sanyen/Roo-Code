@@ -151,7 +151,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "Ошибка подключения. Убедитесь, что у вас есть рабочее подключение к Интернету.",
 			"claudeCodeNotAuthenticated": "Вам необходимо войти в систему, чтобы использовать Claude Code. Перейдите в Настройки и нажмите «Войти в Claude Code» для аутентификации."
-		}
+		},
+		"processingProgress": "Токены {{processed}}/{{total}} - {{percent}}%",
+		"tokenSummary": "{{input}} вход / {{output}} выход - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "Точка сохранения",
@@ -227,7 +229,12 @@
 		"expandOutput": "Развернуть вывод",
 		"collapseOutput": "Свернуть вывод",
 		"expandManagement": "Развернуть раздел управления командами",
-		"collapseManagement": "Свернуть раздел управления командами"
+		"collapseManagement": "Свернуть раздел управления командами",
+		"aiExplanation": "Объяснение команд ИИ",
+		"aiSuggestsApproval": "ИИ предлагает одобрение",
+		"aiSuggestsDenial": "ИИ предлагает отрицать",
+		"aiAutoApproved": "ИИ автоматически одобрил эту команду",
+		"aiAutoDenied": "ИИ автоматически отклонил эту команду"
 	},
 	"response": "Ответ",
 	"arguments": "Аргументы",

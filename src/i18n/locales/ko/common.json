@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Git 저장소 선택",
+		"git_extension_missing": "내장된 Git 확장을 사용할 수 없습니다.",
+		"no_git_repositories": "열려 있는 Git 저장소를 찾을 수 없습니다.",
+		"no_staged_changes": "커밋 메시지를 생성하기 전에 변경 사항을 단계화합니다.",
+		"api_configuration_missing": "API 구성을 사용할 수 없습니다. 먼저 Roo Code API 프로필을 구성하세요.",
+		"empty_response": "구성된 모델이 빈 커밋 메시지를 반환했습니다.",
+		"generated": "커밋 메시지가 생성되었습니다.",
+		"failed": "커밋 메시지 생성 실패: {{error}}"
 	}
 }

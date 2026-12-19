@@ -233,5 +233,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Select a Git repository",
+		"git_extension_missing": "The built-in Git extension is not available.",
+		"no_git_repositories": "未找到打开的 Git 存储库。",
+		"no_staged_changes": "在生成提交消息之前阶段更改。",
+		"api_configuration_missing": "No API configuration is available. Configure a Roo Code API profile first.",
+		"empty_response": "配置的模型返回空提交消息。",
+		"generated": "Commit message generated.",
+		"failed": "Failed to generate commit message: {{error}}"
 	}
 }

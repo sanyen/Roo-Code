@@ -156,7 +156,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "Bağlantı hatası. Çalışan bir internet bağlantınız olduğundan emin olun.",
 			"claudeCodeNotAuthenticated": "Claude Code'u kullanmak için oturum açmanız gerekiyor. Ayarlar'a gidin ve kimlik doğrulaması yapmak için \"Claude Code'da Oturum Aç\" seçeneğine tıklayın."
-		}
+		},
+		"processingProgress": "{{processed}}/{{total}} jetonları - {{percent}}%",
+		"tokenSummary": "{{input}} giriş / {{output}} çıkış - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "Kontrol Noktası",
@@ -232,7 +234,12 @@
 		"expandOutput": "Çıktıyı genişlet",
 		"collapseOutput": "Çıktıyı daralt",
 		"expandManagement": "Komut yönetimi bölümünü genişlet",
-		"collapseManagement": "Komut yönetimi bölümünü daralt"
+		"collapseManagement": "Komut yönetimi bölümünü daralt",
+		"aiExplanation": "AI komut açıklaması",
+		"aiSuggestsApproval": "Yapay zeka onay öneriyor",
+		"aiSuggestsDenial": "Yapay zeka inkar etmeyi öneriyor",
+		"aiAutoApproved": "Yapay zeka bu komutu otomatik olarak onayladı",
+		"aiAutoDenied": "AI bu komutu otomatik olarak reddetti"
 	},
 	"response": "Yanıt",
 	"arguments": "Argümanlar",

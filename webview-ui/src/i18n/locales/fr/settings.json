@@ -265,7 +265,10 @@
 			"commandPlaceholder": "Entrez le préfixe de commande (ex. 'git ')",
 			"deniedCommandPlaceholder": "Entrez le préfixe de commande à refuser (ex. 'rm -rf')",
 			"addButton": "Ajouter",
-			"autoDenied": "Les commandes avec le préfixe `{{prefix}}` ont été interdites par l'utilisateur. Ne contourne pas cette restriction en exécutant une autre commande."
+			"autoDenied": "Les commandes avec le préfixe `{{prefix}}` ont été interdites par l'utilisateur. Ne contourne pas cette restriction en exécutant une autre commande.",
+			"deniedCommandMessageLabel": "Conseils pour les commandes bloquées",
+			"deniedCommandMessagePlaceholder": "Conseils facultatifs pour le modèle lorsque cette commande est bloquée",
+			"removeButton": "Supprimer"
 		},
 		"apiRequestLimit": {
 			"title": "Requêtes maximales",
@@ -277,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Effectuer automatiquement des requêtes jusqu'à ces limites avant de demander une autorisation pour continuer."
+		},
+		"llm": {
+			"title": "Examen des commandes de l'IA",
+			"enabled": "Expliquer les commandes avec un profil IA",
+			"description": "Envoie les commandes nécessitant une approbation (y compris les arguments sensibles) au fournisseur d'API sélectionné, ce qui peut entraîner des coûts ou retarder l'approbation. L'explication du critique est affichée dans le chat ; les commandes nécessitent toujours votre approbation, sauf si l’approbation de l’IA est activée séparément.",
+			"profile": "Vérifier le profil de l'API",
+			"noProfile": "Sélectionnez un profil API",
+			"allowDecision": "Laissez l'IA approuver ou refuser les commandes",
+			"allowDecisionDescription": "Demandez à l'examinateur de l'IA un verdict d'approbation. Lorsqu'aucune action automatique n'est sélectionnée, son verdict est affiché sous forme de suggestion et vous décidez d'exécuter ou non la commande.",
+			"autoApprove": "Approuver automatiquement",
+			"autoApproveDescription": "Exécutez automatiquement les commandes lorsque l’examinateur IA recommande l’approbation.",
+			"autoDeny": "Refus automatique",
+			"autoDenyDescription": "Bloquez automatiquement les commandes lorsque l'examinateur IA recommande le refus. L’explication du réviseur est renvoyée à l’IA principale.",
+			"instructions": "Instructions de révision",
+			"instructionsPlaceholder": "Par exemple : refusez les commandes qui installent des packages ou modifient des fichiers en dehors de l'espace de travail."
 		}
 	},
 	"providers": {
@@ -811,6 +829,13 @@
 			"refreshSuccess": "Outils actualisés avec succès",
 			"refreshError": "Échec de l'actualisation des outils",
 			"toolParameters": "Paramètres"
+		},
+		"commitMessage": {
+			"name": "Génération de messages de validation",
+			"modelLabel": "Modèle",
+			"modelDescription": "Choisissez un profil API enregistré pour la génération de messages de validation. Laissez cet ensemble au profil actif pour suivre votre sélection actuelle.",
+			"activeProfile": "Utiliser le profil actif ({{profileName}})",
+			"activeProfileFallback": "Utiliser le profil actif"
 		}
 	},
 	"promptCaching": {

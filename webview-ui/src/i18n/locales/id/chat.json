@@ -181,7 +181,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "Kesalahan koneksi. Pastikan Anda memiliki koneksi internet yang berfungsi.",
 			"claudeCodeNotAuthenticated": "Anda perlu masuk untuk menggunakan Claude Code. Buka Pengaturan dan klik \"Masuk ke Claude Code\" untuk mengautentikasi."
-		}
+		},
+		"processingProgress": "Token {{processed}}/{{total}} - {{percent}}%",
+		"tokenSummary": "{{input}} masuk / {{output}} keluar - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "Checkpoint",
@@ -282,7 +284,12 @@
 		"expandOutput": "Perluas keluaran",
 		"collapseOutput": "Ciutkan keluaran",
 		"expandManagement": "Perluas bagian manajemen perintah",
-		"collapseManagement": "Ciutkan bagian manajemen perintah"
+		"collapseManagement": "Ciutkan bagian manajemen perintah",
+		"aiExplanation": "Penjelasan perintah AI",
+		"aiSuggestsApproval": "AI menyarankan persetujuan",
+		"aiSuggestsDenial": "AI menyarankan penolakan",
+		"aiAutoApproved": "AI secara otomatis menyetujui perintah ini",
+		"aiAutoDenied": "AI secara otomatis menolak perintah ini"
 	},
 	"response": "Respons",
 	"arguments": "Argumen",

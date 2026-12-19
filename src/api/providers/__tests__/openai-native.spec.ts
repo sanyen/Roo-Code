@@ -3,7 +3,7 @@
 import { Anthropic } from "@anthropic-ai/sdk"
 import OpenAI from "openai"
 
-import {} from "@roo-code/types"
+import { openAiNativeDefaultModelId } from "@roo-code/types"
 
 import { OpenAiNativeHandler } from "../openai-native"
 import { ApiHandlerOptions } from "../../../shared/api"
@@ -310,7 +310,7 @@ describe("OpenAiNativeHandler", () => {
 				openAiNativeApiKey: "test-api-key",
 			})
 			const modelInfo = handlerWithoutModel.getModel()
-			expect(modelInfo.id).toBe("gpt-5.6-sol") // Default model
+			expect(modelInfo.id).toBe(openAiNativeDefaultModelId)
 			expect(modelInfo.info).toBeDefined()
 		})
 	})

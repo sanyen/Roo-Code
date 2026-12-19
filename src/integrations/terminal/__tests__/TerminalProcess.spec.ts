@@ -136,10 +136,17 @@ describe("TerminalProcess", () => {
 		})
 
 		it("completes when the terminal closes before its output stream ends", async () => {
+			let markStreamRead: () => void = () => {}
+			const streamRead = new Promise<void>((resolve) => {
+				markStreamRead = resolve
+			})
 			const stream: AsyncIterable<string> = {
 				[Symbol.asyncIterator]() {
 					return {
-						next: () => new Promise<IteratorResult<string>>(() => {}),
+						next: () => {
+							markStreamRead()
+							return new Promise<IteratorResult<string>>(() => {})
+						},
 						return: async () => ({ done: true, value: undefined }),
 					}
 				},
@@ -150,7 +157,7 @@ describe("TerminalProcess", () => {
 
 			const runPromise = terminalProcess.run("exit")
 			terminalProcess.emit("stream_available", stream)
-			await Promise.resolve()
+			await streamRead
 			terminalProcess.emit("shell_execution_complete", { exitCode: 0 })
 			terminalProcess.emit("terminal_closed")
 

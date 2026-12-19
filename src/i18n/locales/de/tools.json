@@ -24,5 +24,12 @@
 		"invalidImageData": "Ungültige Bilddaten in der Antwort",
 		"invalidImageFormat": "Ungültiges Bildformat erhalten",
 		"unknownError": "Unbekannter Fehler aufgetreten"
+	},
+	"commandReview": {
+		"result": "AI-Befehlsüberprüfung{{decisionLabel}}: {{explanation}}",
+		"denied": "Der KI-Prüfer hat diesen Befehl abgelehnt: {{explanation}}",
+		"failed": "Die Überprüfung des KI-Befehls ist fehlgeschlagen. Der Befehl bedarf noch Ihrer Zustimmung. {{message}}",
+		"profileRequired": "Wählen Sie ein API-Profil für die AI-Befehlsüberprüfung aus.",
+		"profileUnavailable": "Das ausgewählte AI-Befehlsüberprüfungsprofil ist nicht verfügbar."
 	}
 }

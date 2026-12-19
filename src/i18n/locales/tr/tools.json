@@ -24,5 +24,12 @@
 		"invalidImageData": "Yanıtta geçersiz görüntü verisi",
 		"invalidImageFormat": "Geçersiz görüntü formatı alındı",
 		"unknownError": "Bilinmeyen bir hata oluştu"
+	},
+	"commandReview": {
+		"result": "AI komut incelemesi{{decisionLabel}}: {{explanation}}",
+		"denied": "AI incelemecisi bu komutu reddetti: {{explanation}}",
+		"failed": "AI komut incelemesi başarısız oldu. Komut hala onayınızı gerektiriyor. {{message}}",
+		"profileRequired": "AI komut incelemesi için bir API profili seçin.",
+		"profileUnavailable": "Seçilen AI komut inceleme profili kullanılamıyor."
 	}
 }

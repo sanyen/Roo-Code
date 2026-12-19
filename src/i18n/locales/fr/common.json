@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Sélectionnez un dépôt Git",
+		"git_extension_missing": "L'extension Git intégrée n'est pas disponible.",
+		"no_git_repositories": "Aucun référentiel Git ouvert n'a été trouvé.",
+		"no_staged_changes": "Effectuez les modifications avant de générer un message de validation.",
+		"api_configuration_missing": "Aucune configuration API n'est disponible. Configurez d'abord un profil API Roo Code.",
+		"empty_response": "Le modèle configuré a renvoyé un message de validation vide.",
+		"generated": "Message de validation généré.",
+		"failed": "Échec de la génération du message de validation : {{error}}"
 	}
 }

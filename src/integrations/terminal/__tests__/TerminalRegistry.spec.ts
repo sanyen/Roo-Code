@@ -4,11 +4,11 @@ import { EventEmitter } from "events"
 import * as vscode from "vscode"
 import { Terminal } from "../Terminal"
 import { TerminalRegistry } from "../TerminalRegistry"
-import type { RooTerminalProcess } from "../types"
+import type { RooTerminalProcess, RooTerminalProcessEvents } from "../types"
 
 const PAGER = process.platform === "win32" ? "" : "cat"
 
-class TestTerminalProcess extends EventEmitter implements RooTerminalProcess {
+class TestTerminalProcess extends EventEmitter<RooTerminalProcessEvents> implements RooTerminalProcess {
 	public command = ""
 	public isHot = false
 

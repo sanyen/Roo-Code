@@ -24,5 +24,12 @@
 		"invalidImageData": "回應中的圖像資料無效",
 		"invalidImageFormat": "收到的圖像格式無效",
 		"unknownError": "發生未知錯誤"
+	},
+	"commandReview": {
+		"result": "AI指令回顧{{decisionLabel}}：{{explanation}}",
+		"denied": "AI審閱者拒絕了此指令：{{explanation}}",
+		"failed": "AI命令審核失敗。該命令仍需要您的批准。 {{message}}",
+		"profileRequired": "選擇用於 AI 命令審查的 API 設定檔。",
+		"profileUnavailable": "所選的 AI 命令審核設定檔不可用。"
 	}
 }

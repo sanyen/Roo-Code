@@ -24,5 +24,12 @@
 		"invalidImageData": "Dữ liệu hình ảnh không hợp lệ trong phản hồi",
 		"invalidImageFormat": "Nhận được định dạng hình ảnh không hợp lệ",
 		"unknownError": "Đã xảy ra lỗi không xác định"
+	},
+	"commandReview": {
+		"result": "Đánh giá lệnh AI{{decisionLabel}}: {{explanation}}",
+		"denied": "Người đánh giá AI đã từ chối lệnh này: {{explanation}}",
+		"failed": "Việc xem xét lệnh AI không thành công. Lệnh vẫn yêu cầu sự chấp thuận của bạn. {{message}}",
+		"profileRequired": "Chọn cấu hình API để xem xét lệnh AI.",
+		"profileUnavailable": "Hồ sơ xem lại lệnh AI đã chọn không khả dụng."
 	}
 }

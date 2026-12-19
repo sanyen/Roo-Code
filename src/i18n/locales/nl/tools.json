@@ -24,5 +24,12 @@
 		"invalidImageData": "Ongeldige afbeeldingsgegevens in het antwoord",
 		"invalidImageFormat": "Ongeldig afbeeldingsformaat ontvangen",
 		"unknownError": "Er is een onbekende fout opgetreden"
+	},
+	"commandReview": {
+		"result": "AI-opdrachtbeoordeling{{decisionLabel}}: {{explanation}}",
+		"denied": "De AI-recensent ontkende dit commando: {{explanation}}",
+		"failed": "Beoordeling van AI-opdrachten mislukt. De opdracht vereist nog steeds uw goedkeuring. {{message}}",
+		"profileRequired": "Selecteer een API-profiel voor beoordeling van AI-opdrachten.",
+		"profileUnavailable": "Het geselecteerde AI-opdrachtbeoordelingsprofiel is niet beschikbaar."
 	}
 }

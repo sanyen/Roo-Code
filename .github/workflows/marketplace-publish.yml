@@ -54,9 +54,14 @@ jobs:
       - name: Create and Push Git Tag
         run: |
           current_package_version=$(node -p "require('./src/package.json').version")
-          git tag -a "v${current_package_version}" -m "Release v${current_package_version}"
-          git push origin "v${current_package_version}" --no-verify
-          echo "Successfully created and pushed git tag v${current_package_version}"
+          tag="v${current_package_version}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" > /dev/null 2>&1; then
+            echo "Git tag ${tag} already exists; skipping tag creation."
+          else
+            git tag -a "$tag" -m "Release $tag"
+            git push origin "$tag" --no-verify
+            echo "Successfully created and pushed git tag $tag"
+          fi
 #      - name: Publish Extension
 #        env:
 #          VSCE_PAT: ${{ secrets.VSCE_PAT }}
@@ -70,6 +75,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           current_package_version=$(node -p "require('./src/package.json').version")
+          tag="v${current_package_version}"
+
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "GitHub Release $tag already exists; skipping release creation."
+            exit 0
+          fi
 
           # Extract changelog for current version
           echo "Extracting changelog for version ${current_package_version}"
@@ -84,9 +95,9 @@ jobs:
           fi
 
           # Create release with changelog content
-          gh release create "v${current_package_version}" \
-            --title "Release v${current_package_version}" \
+          gh release create "$tag" \
+            --title "Release $tag" \
             --notes "$changelog_content" \
             --target ${{ env.GIT_REF }} \
             bin/roo-cline-${current_package_version}.vsix
-          echo "Successfully created GitHub Release v${current_package_version}"
+          echo "Successfully created GitHub Release $tag"

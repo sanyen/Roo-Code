@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Выберите репозиторий Git",
+		"git_extension_missing": "Встроенное расширение Git недоступно.",
+		"no_git_repositories": "Открытых репозиториев Git не обнаружено.",
+		"no_staged_changes": "Изменения стадий перед созданием сообщения о фиксации.",
+		"api_configuration_missing": "Конфигурация API недоступна. Сначала настройте профиль API Roo Code.",
+		"empty_response": "Настроенная модель вернула пустое сообщение о фиксации.",
+		"generated": "Сгенерировано сообщение фиксации.",
+		"failed": "Не удалось создать сообщение о фиксации: {{error}}."
 	}
 }

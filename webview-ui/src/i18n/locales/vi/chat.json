@@ -156,7 +156,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "Lỗi kết nối. Đảm bảo rằng bạn có kết nối Internet hoạt động.",
 			"claudeCodeNotAuthenticated": "Bạn cần đăng nhập để sử dụng Claude Code. Vào Cài đặt và nhấp vào \"Đăng nhập vào Claude Code\" để xác thực."
-		}
+		},
+		"processingProgress": "Mã thông báo {{processed}}/{{total}} - {{percent}}%",
+		"tokenSummary": "{{input}} vào / {{output}} ra - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "Điểm kiểm tra",
@@ -232,7 +234,12 @@
 		"expandOutput": "Mở rộng kết quả",
 		"collapseOutput": "Thu gọn kết quả",
 		"expandManagement": "Mở rộng phần quản lý lệnh",
-		"collapseManagement": "Thu gọn phần quản lý lệnh"
+		"collapseManagement": "Thu gọn phần quản lý lệnh",
+		"aiExplanation": "Giải thích lệnh AI",
+		"aiSuggestsApproval": "AI gợi ý phê duyệt",
+		"aiSuggestsDenial": "AI gợi ý từ chối",
+		"aiAutoApproved": "AI tự động phê duyệt lệnh này",
+		"aiAutoDenied": "AI tự động từ chối lệnh này"
 	},
 	"response": "Phản hồi",
 	"arguments": "Tham số",

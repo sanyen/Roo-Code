@@ -156,7 +156,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "连接错误。确保您有可用的互联网连接。",
 			"claudeCodeNotAuthenticated": "你需要登录才能使用 Claude Code。前往设置并点击「登录到 Claude Code」进行身份验证。"
-		}
+		},
+		"processingProgress": "{{processed}}/{{total}} tokens - {{percent}}%",
+		"tokenSummary": "{{input}} 输入 / {{output}} 输出 - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "检查点",
@@ -232,7 +234,12 @@
 		"expandOutput": "展开输出",
 		"collapseOutput": "折叠输出",
 		"expandManagement": "展开命令管理部分",
-		"collapseManagement": "折叠命令管理部分"
+		"collapseManagement": "折叠命令管理部分",
+		"aiExplanation": "AI命令解释",
+		"aiSuggestsApproval": "AI建议批准",
+		"aiSuggestsDenial": "AI建议否认",
+		"aiAutoApproved": "AI自动批准此命令",
+		"aiAutoDenied": "AI自动拒绝该命令"
 	},
 	"response": "响应",
 	"arguments": "参数",

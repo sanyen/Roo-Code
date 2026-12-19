@@ -264,7 +264,10 @@
 			"commandPlaceholder": "Befehlspräfix eingeben (z.B. 'git ')",
 			"deniedCommandPlaceholder": "Befehlspräfix zum Verweigern eingeben (z.B. 'rm -rf')",
 			"addButton": "Hinzufügen",
-			"autoDenied": "Befehle mit dem Präfix `{{prefix}}` wurden vom Benutzer verboten. Umgehe diese Beschränkung nicht durch das Ausführen eines anderen Befehls."
+			"autoDenied": "Befehle mit dem Präfix `{{prefix}}` wurden vom Benutzer verboten. Umgehe diese Beschränkung nicht durch das Ausführen eines anderen Befehls.",
+			"deniedCommandMessageLabel": "Anleitung für blockierte Befehle",
+			"deniedCommandMessagePlaceholder": "Optionale Anleitung für das Modell, wenn dieser Befehl blockiert ist",
+			"removeButton": "Entfernen"
 		},
 		"apiRequestLimit": {
 			"title": "Maximale Anfragen",
@@ -277,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Anfragen bis zu diesen Grenzwerten automatisch stellen, bevor um Genehmigung zur Fortsetzung gebeten wird."
+		},
+		"llm": {
+			"title": "Überprüfung der KI-Befehle",
+			"enabled": "Erklären Sie Befehle mit einem KI-Profil",
+			"description": "Sendet Befehle, die eine Genehmigung erfordern (einschließlich aller sensiblen Argumente), an den ausgewählten API-Anbieter, was zu Kosten führen oder die Genehmigung verzögern kann. Die Erklärung des Rezensenten wird im Chat angezeigt; Befehle erfordern weiterhin Ihre Genehmigung, es sei denn, die KI-Genehmigung ist separat aktiviert.",
+			"profile": "Überprüfen Sie das API-Profil",
+			"noProfile": "Wählen Sie ein API-Profil aus",
+			"allowDecision": "Lassen Sie die KI Befehle genehmigen oder ablehnen",
+			"allowDecisionDescription": "Bitten Sie den KI-Prüfer um ein Genehmigungsurteil. Wenn keine der automatischen Aktionen ausgewählt ist, wird ihr Urteil als Vorschlag angezeigt und Sie entscheiden, ob Sie den Befehl ausführen möchten.",
+			"autoApprove": "Automatisch genehmigen",
+			"autoApproveDescription": "Führen Sie Befehle automatisch aus, wenn der KI-Prüfer die Genehmigung empfiehlt.",
+			"autoDeny": "Automatisch verweigern",
+			"autoDenyDescription": "Blockieren Sie Befehle automatisch, wenn der KI-Prüfer eine Ablehnung empfiehlt. Die Erklärung des Prüfers wird an die Haupt-KI zurückgegeben.",
+			"instructions": "Lesen Sie die Anweisungen",
+			"instructionsPlaceholder": "Beispiel: Befehle ablehnen, die Pakete installieren oder Dateien außerhalb des Arbeitsbereichs ändern."
 		}
 	},
 	"providers": {
@@ -811,6 +829,13 @@
 			"refreshSuccess": "Tools erfolgreich aktualisiert",
 			"refreshError": "Fehler beim Aktualisieren der Tools",
 			"toolParameters": "Parameter"
+		},
+		"commitMessage": {
+			"name": "Commit-Nachrichtengenerierung",
+			"modelLabel": "Modell",
+			"modelDescription": "Wählen Sie ein gespeichertes API-Profil für die Generierung von Commit-Nachrichten. Überlassen Sie diese Einstellung dem aktiven Profil, um Ihrer aktuellen Auswahl zu folgen.",
+			"activeProfile": "Aktives Profil verwenden ({{profileName}})",
+			"activeProfileFallback": "Aktives Profil verwenden"
 		}
 	},
 	"promptCaching": {

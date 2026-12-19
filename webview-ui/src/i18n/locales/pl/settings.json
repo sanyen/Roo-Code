@@ -266,7 +266,8 @@
 			"commandPlaceholder": "Wprowadź prefiks polecenia (np. 'git ')",
 			"deniedCommandPlaceholder": "Wprowadź prefiks polecenia do odrzucenia (np. 'rm -rf')",
 			"addButton": "Dodaj",
-			"autoDenied": "Polecenia z prefiksem `{{prefix}}` zostały zabronione przez użytkownika. Nie obchodź tego ograniczenia uruchamiając inne polecenie."
+			"autoDenied": "Polecenia z prefiksem `{{prefix}}` zostały zabronione przez użytkownika. Nie obchodź tego ograniczenia uruchamiając inne polecenie.",
+			"removeButton": "Usuń"
 		},
 		"apiRequestLimit": {
 			"title": "Maksymalna liczba żądań",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Automatycznie składaj zapytania do tych limitów przed poproszeniem o zgodę na kontynuowanie."
+		},
+		"llm": {
+			"title": "Przegląd poleceń AI",
+			"enabled": "Wyjaśnij polecenia za pomocą profilu AI",
+			"description": "Wysyła polecenia wymagające zatwierdzenia (w tym wszelkie wrażliwe argumenty) do wybranego dostawcy API, co może wiązać się z kosztami lub opóźnić zatwierdzenie. Wyjaśnienie recenzenta jest wyświetlane na czacie; polecenia nadal wymagają Twojej zgody, chyba że zatwierdzenie AI jest osobno włączone.",
+			"profile": "Przejrzyj profil API",
+			"noProfile": "Wybierz profil API",
+			"allowDecision": "Pozwól AI zatwierdzać lub odrzucać polecenia",
+			"allowDecisionDescription": "Poproś recenzenta AI o werdykt zatwierdzający. Jeśli nie wybrano żadnego działania automatycznego, jego werdykt jest wyświetlany jako sugestia i Ty decydujesz, czy uruchomić polecenie.",
+			"autoApprove": "Automatyczne zatwierdzanie",
+			"autoApproveDescription": "Automatycznie uruchamiaj polecenia, gdy recenzent AI zaleci zatwierdzenie.",
+			"autoDeny": "Automatyczna odmowa",
+			"autoDenyDescription": "Automatycznie blokuj polecenia, gdy recenzent AI zaleci odmowę. Wyjaśnienie recenzenta jest przekazywane z powrotem do głównej sztucznej inteligencji.",
+			"instructions": "Przejrzyj instrukcje",
+			"instructionsPlaceholder": "Na przykład: nie zezwalaj na polecenia instalujące pakiety lub modyfikujące pliki poza obszarem roboczym."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "Narzędzia odświeżone pomyślnie",
 			"refreshError": "Nie udało się odświeżyć narzędzi",
 			"toolParameters": "Parametry"
+		},
+		"commitMessage": {
+			"name": "Zatwierdź generowanie wiadomości",
+			"modelLabel": "Modelka",
+			"modelDescription": "Wybierz zapisany profil API do generowania komunikatu zatwierdzenia. Pozostaw to ustawienie aktywnemu profilowi, aby podążać za bieżącym wyborem.",
+			"activeProfile": "Użyj aktywnego profilu ({{profileName}})",
+			"activeProfileFallback": "Użyj aktywnego profilu"
 		}
 	},
 	"promptCaching": {

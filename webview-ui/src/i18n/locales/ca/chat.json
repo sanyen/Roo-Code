@@ -156,7 +156,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "Error de connexió. Assegureu-vos que teniu una connexió a Internet funcional.",
 			"claudeCodeNotAuthenticated": "Has d'iniciar sessió per utilitzar Claude Code. Vés a Configuració i fes clic a \"Iniciar sessió a Claude Code\" per autenticar-te."
-		}
+		},
+		"processingProgress": "Fitxes {{processed}}/{{total}} - {{percent}}%",
+		"tokenSummary": "{{input}} d'entrada / {{output}} de sortida - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "Punt de control",
@@ -231,7 +233,12 @@
 		"expandOutput": "Amplia la sortida",
 		"collapseOutput": "Redueix la sortida",
 		"expandManagement": "Amplia la secció de gestió de comandaments",
-		"collapseManagement": "Redueix la secció de gestió de comandaments"
+		"collapseManagement": "Redueix la secció de gestió de comandaments",
+		"aiExplanation": "Explicació de la comanda de l'IA",
+		"aiSuggestsApproval": "AI suggereix l'aprovació",
+		"aiSuggestsDenial": "AI suggereix la negació",
+		"aiAutoApproved": "AI ha aprovat automàticament aquesta ordre",
+		"aiAutoDenied": "AI ha denegat automàticament aquesta ordre"
 	},
 	"response": "Resposta",
 	"arguments": "Arguments",

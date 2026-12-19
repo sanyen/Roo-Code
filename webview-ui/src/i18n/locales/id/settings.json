@@ -266,7 +266,8 @@
 			"commandPlaceholder": "Masukkan prefix perintah (misalnya, 'git ')",
 			"deniedCommandPlaceholder": "Masukkan prefix perintah untuk ditolak (misalnya, 'rm -rf')",
 			"addButton": "Tambah",
-			"autoDenied": "Perintah dengan awalan `{{prefix}}` telah dilarang oleh pengguna. Jangan menghindari pembatasan ini dengan menjalankan perintah lain."
+			"autoDenied": "Perintah dengan awalan `{{prefix}}` telah dilarang oleh pengguna. Jangan menghindari pembatasan ini dengan menjalankan perintah lain.",
+			"removeButton": "Hapus"
 		},
 		"apiRequestLimit": {
 			"title": "Permintaan Maks",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Secara otomatis membuat permintaan hingga batas ini sebelum meminta persetujuan untuk melanjutkan."
+		},
+		"llm": {
+			"title": "Tinjauan Perintah AI",
+			"enabled": "Jelaskan perintah dengan profil AI",
+			"description": "Mengirimkan perintah yang memerlukan persetujuan (termasuk argumen sensitif) ke penyedia API yang dipilih, yang mungkin menimbulkan biaya atau menunda persetujuan. Penjelasan reviewer ditampilkan di chat; perintah masih memerlukan persetujuan Anda kecuali persetujuan AI diaktifkan secara terpisah.",
+			"profile": "Tinjau profil API",
+			"noProfile": "Pilih profil API",
+			"allowDecision": "Biarkan AI menyetujui atau menolak perintah",
+			"allowDecisionDescription": "Mintalah keputusan persetujuan dari peninjau AI. Ketika tidak ada tindakan otomatis yang dipilih, keputusannya ditampilkan sebagai saran dan Anda memutuskan apakah akan menjalankan perintah.",
+			"autoApprove": "Setujui otomatis",
+			"autoApproveDescription": "Jalankan perintah secara otomatis saat peninjau AI merekomendasikan persetujuan.",
+			"autoDeny": "Tolak otomatis",
+			"autoDenyDescription": "Secara otomatis memblokir perintah ketika peninjau AI merekomendasikan penolakan. Penjelasan resensi diteruskan kembali ke AI utama.",
+			"instructions": "Tinjau instruksi",
+			"instructionsPlaceholder": "Misalnya: menolak perintah yang menginstal paket atau memodifikasi file di luar ruang kerja."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "Tool berhasil direfresh",
 			"refreshError": "Gagal merefresh tool",
 			"toolParameters": "Parameter"
+		},
+		"commitMessage": {
+			"name": "Komit pembuatan pesan",
+			"modelLabel": "Model",
+			"modelDescription": "Pilih profil API yang disimpan untuk pembuatan pesan penerapan. Biarkan ini disetel ke profil aktif untuk mengikuti pilihan Anda saat ini.",
+			"activeProfile": "Gunakan profil aktif ({{profileName}})",
+			"activeProfileFallback": "Gunakan profil aktif"
 		}
 	},
 	"promptCaching": {

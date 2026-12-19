@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Seleziona un repository Git",
+		"git_extension_missing": "L'estensione Git integrata non è disponibile.",
+		"no_git_repositories": "Non è stato trovato alcun repository Git aperto.",
+		"no_staged_changes": "La fase cambia prima di generare un messaggio di commit.",
+		"api_configuration_missing": "Non è disponibile alcuna configurazione API. Configura prima un profilo API Roo Code.",
+		"empty_response": "Il modello configurato ha restituito un messaggio di commit vuoto.",
+		"generated": "Messaggio di commit generato.",
+		"failed": "Impossibile generare il messaggio di commit: {{error}}"
 	}
 }

@@ -266,7 +266,8 @@
 			"commandPlaceholder": "Digite o prefixo do comando (ex. 'git ')",
 			"deniedCommandPlaceholder": "Digite o prefixo do comando para negar (ex. 'rm -rf')",
 			"addButton": "Adicionar",
-			"autoDenied": "Comandos com o prefixo `{{prefix}}` foram proibidos pelo usuário. Não contorne esta restrição executando outro comando."
+			"autoDenied": "Comandos com o prefixo `{{prefix}}` foram proibidos pelo usuário. Não contorne esta restrição executando outro comando.",
+			"removeButton": "Remover"
 		},
 		"apiRequestLimit": {
 			"title": "Máximo de Solicitações",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Fazer solicitações automaticamente até estes limites antes de pedir aprovação para continuar."
+		},
+		"llm": {
+			"title": "Revisão do Comando AI",
+			"enabled": "Explique comandos com um perfil de IA",
+			"description": "Envia comandos que exigem aprovação (incluindo argumentos confidenciais) ao provedor de API selecionado, o que pode gerar custos ou atrasar a aprovação. A explicação do revisor é mostrada no chat; os comandos ainda exigem sua aprovação, a menos que a aprovação de IA seja habilitada separadamente.",
+			"profile": "Revise o perfil da API",
+			"noProfile": "Selecione um perfil de API",
+			"allowDecision": "Deixe a IA aprovar ou negar comandos",
+			"allowDecisionDescription": "Peça ao revisor de IA um veredicto de aprovação. Quando nenhuma ação automática estiver selecionada, seu veredicto será mostrado como uma sugestão e você decidirá se deseja executar o comando.",
+			"autoApprove": "Aprovar automaticamente",
+			"autoApproveDescription": "Execute comandos automaticamente quando o revisor de IA recomendar aprovação.",
+			"autoDeny": "Negar automaticamente",
+			"autoDenyDescription": "Bloqueie comandos automaticamente quando o revisor de IA recomendar a negação. A explicação do revisor é repassada à IA principal.",
+			"instructions": "Revise as instruções",
+			"instructionsPlaceholder": "Por exemplo: deny comandos que instalam pacotes ou modificam arquivos fora do espaço de trabalho."
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "Ferramentas atualizadas com sucesso",
 			"refreshError": "Falha ao atualizar ferramentas",
 			"toolParameters": "Parâmetros"
+		},
+		"commitMessage": {
+			"name": "Confirmar geração de mensagem",
+			"modelLabel": "Modelo",
+			"modelDescription": "Escolha um perfil de API salvo para geração de mensagens de commit. Deixe esta configuração no perfil ativo para seguir sua seleção atual.",
+			"activeProfile": "Usar perfil ativo ({{profileName}})",
+			"activeProfileFallback": "Usar perfil ativo"
 		}
 	},
 	"promptCaching": {

@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Pilih repositori Git",
+		"git_extension_missing": "Ekstensi Git bawaan tidak tersedia.",
+		"no_git_repositories": "Tidak ditemukan repositori Git terbuka.",
+		"no_staged_changes": "Perubahan tahapan sebelum menghasilkan pesan komit.",
+		"api_configuration_missing": "Tidak ada konfigurasi API yang tersedia. Konfigurasikan profil Roo Code API terlebih dahulu.",
+		"empty_response": "Model yang dikonfigurasi mengembalikan pesan penerapan kosong.",
+		"generated": "Pesan komit dihasilkan.",
+		"failed": "Gagal membuat pesan komit: {{error}}"
 	}
 }

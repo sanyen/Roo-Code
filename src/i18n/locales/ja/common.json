@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "Git リポジトリを選択します",
+		"git_extension_missing": "組み込みの Git 拡張機能は使用できません。",
+		"no_git_repositories": "開いている Git リポジトリが見つかりませんでした。",
+		"no_staged_changes": "コミットメッセージを生成する前に変更をステージングします。",
+		"api_configuration_missing": "使用できる API 構成はありません。最初に Roo Code API プロファイルを構成します。",
+		"empty_response": "構成されたモデルは空のコミット メッセージを返しました。",
+		"generated": "コミットメッセージが生成されました。",
+		"failed": "コミットメッセージの生成に失敗しました: {{error}}"
 	}
 }

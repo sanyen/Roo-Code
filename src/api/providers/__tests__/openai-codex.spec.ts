@@ -1,5 +1,6 @@
 // npx vitest run api/providers/__tests__/openai-codex.spec.ts
 
+import { openAiCodexDefaultModelId } from "@roo-code/types"
 import { OpenAiCodexHandler } from "../openai-codex"
 import { OpenAiNativeHandler } from "../openai-native"
 
@@ -32,7 +33,7 @@ describe("OpenAiCodexHandler.getModel", () => {
 		const handler = new OpenAiCodexHandler({ apiModelId: "not-a-real-model" })
 		const model = handler.getModel()
 
-		expect(model.id).toBe("gpt-5.6-sol")
+		expect(model.id).toBe(openAiCodexDefaultModelId)
 		expect(model.info).toBeDefined()
 	})
 

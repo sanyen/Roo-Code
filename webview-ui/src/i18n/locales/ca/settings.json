@@ -264,7 +264,10 @@
 			"commandPlaceholder": "Introduïu prefix de comanda (ex. 'git ')",
 			"deniedCommandPlaceholder": "Introduïu prefix de comanda a denegar (ex. 'rm -rf')",
 			"addButton": "Afegir",
-			"autoDenied": "Les comandes amb el prefix `{{prefix}}` han estat prohibides per l'usuari. No eludeixis aquesta restricció executant una altra comanda."
+			"autoDenied": "Les comandes amb el prefix `{{prefix}}` han estat prohibides per l'usuari. No eludeixis aquesta restricció executant una altra comanda.",
+			"deniedCommandMessageLabel": "Guia per a ordres bloquejades",
+			"deniedCommandMessagePlaceholder": "Guia opcional per al model quan aquesta ordre està bloquejada",
+			"removeButton": "Eliminar"
 		},
 		"apiRequestLimit": {
 			"title": "Màximes Sol·licituds",
@@ -277,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "Fes sol·licituds automàticament fins a aquests límits abans de demanar aprovació per continuar."
+		},
+		"llm": {
+			"title": "Revisió de comandaments de l'IA",
+			"enabled": "Explica les ordres amb un perfil d'IA",
+			"description": "Envia ordres que requereixen aprovació (inclosos qualsevol argument sensible) al proveïdor d'API seleccionat, cosa que pot suposar costos o retardar l'aprovació. L'explicació del revisor es mostra al xat; les ordres encara requereixen la vostra aprovació tret que l'aprovació de l'IA estigui habilitada per separat.",
+			"profile": "Revisa el perfil de l'API",
+			"noProfile": "Seleccioneu un perfil d'API",
+			"allowDecision": "Deixa que l'IA aprovi o denegui ordres",
+			"allowDecisionDescription": "Demaneu al revisor d'AI un veredicte d'aprovació. Quan no se selecciona cap acció automàtica, el seu veredicte es mostra com a suggeriment i vostè decideix si executa l'ordre.",
+			"autoApprove": "Aprovació automàtica",
+			"autoApproveDescription": "Executeu ordres automàticament quan el revisor d'IA recomana l'aprovació.",
+			"autoDeny": "Denegació automàtica",
+			"autoDenyDescription": "Bloqueja automàticament les ordres quan el revisor d'IA recomana la denegació. L'explicació del revisor es torna a passar a l'IA principal.",
+			"instructions": "Revisa les instruccions",
+			"instructionsPlaceholder": "Per exemple: denegar les ordres que instal·len paquets o modifiquen fitxers fora de l'espai de treball."
 		}
 	},
 	"providers": {
@@ -811,6 +829,13 @@
 			"refreshSuccess": "Eines actualitzades correctament",
 			"refreshError": "Error en actualitzar les eines",
 			"toolParameters": "Paràmetres"
+		},
+		"commitMessage": {
+			"name": "Generació de missatges de compromís",
+			"modelLabel": "Model",
+			"modelDescription": "Trieu un perfil d'API desat per a la generació de missatges de confirmació. Deixeu aquesta configuració al perfil actiu per seguir la vostra selecció actual.",
+			"activeProfile": "Utilitza el perfil actiu ({{profileName}})",
+			"activeProfileFallback": "Utilitza el perfil actiu"
 		}
 	},
 	"promptCaching": {

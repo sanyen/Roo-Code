@@ -228,5 +228,15 @@
 	"docsLink": {
 		"label": "Docs",
 		"url": "https://github.com/RooCodeInc/Roo-Code"
+	},
+	"commit_message": {
+		"select_repository": "選擇 Git 儲存庫",
+		"git_extension_missing": "內建的 Git 擴充功能不可用。",
+		"no_git_repositories": "未找到開啟的 Git 儲存庫。",
+		"no_staged_changes": "在產生提交訊息之前階段更改。",
+		"api_configuration_missing": "沒有可用的 API 配置。首先配置 Roo Code API 設定檔。",
+		"empty_response": "配置的模型返回空提交訊息。",
+		"generated": "產生提交訊息。",
+		"failed": "無法產生提交訊息：{{error}}"
 	}
 }

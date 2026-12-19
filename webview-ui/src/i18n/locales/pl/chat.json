@@ -156,7 +156,9 @@
 			"unknown": "Unknown API error. Please report this on GitHub.",
 			"connection": "Błąd połączenia. Upewnij się, że masz działające połączenie internetowe.",
 			"claudeCodeNotAuthenticated": "Musisz się zalogować, aby korzystać z Claude Code. Przejdź do Ustawień i kliknij \"Zaloguj się do Claude Code\", aby się uwierzytelnić."
-		}
+		},
+		"processingProgress": "Tokeny {{processed}}/{{total}} - {{percent}}%",
+		"tokenSummary": "Wejście {{input}} / wyjście {{output}} - {{speed}} tk/s"
 	},
 	"checkpoint": {
 		"regular": "Punkt kontrolny",
@@ -231,7 +233,12 @@
 		"expandOutput": "Rozwiń wyjście",
 		"collapseOutput": "Zwiń wyjście",
 		"expandManagement": "Rozwiń sekcję zarządzania poleceniami",
-		"collapseManagement": "Zwiń sekcję zarządzania poleceniami"
+		"collapseManagement": "Zwiń sekcję zarządzania poleceniami",
+		"aiExplanation": "Wyjaśnienie poleceń AI",
+		"aiSuggestsApproval": "AI sugeruje zgodę",
+		"aiSuggestsDenial": "AI sugeruje odmowę",
+		"aiAutoApproved": "AI automatycznie zatwierdziła to polecenie",
+		"aiAutoDenied": "AI automatycznie odrzuciła to polecenie"
 	},
 	"response": "Odpowiedź",
 	"arguments": "Argumenty",

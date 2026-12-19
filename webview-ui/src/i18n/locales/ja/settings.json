@@ -266,7 +266,8 @@
 			"commandPlaceholder": "コマンドプレフィックスを入力（例：'git '）",
 			"deniedCommandPlaceholder": "拒否するコマンドプレフィックスを入力（例：'rm -rf'）",
 			"addButton": "追加",
-			"autoDenied": "プレフィックス `{{prefix}}` を持つコマンドはユーザーによって禁止されています。別のコマンドを実行してこの制限を回避しないでください。"
+			"autoDenied": "プレフィックス `{{prefix}}` を持つコマンドはユーザーによって禁止されています。別のコマンドを実行してこの制限を回避しないでください。",
+			"removeButton": "削除"
 		},
 		"apiRequestLimit": {
 			"title": "最大リクエスト数",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "これらの上限まで自動的にリクエストを行い、その後継続の承認を求めます。"
+		},
+		"llm": {
+			"title": "AIコマンドのレビュー",
+			"enabled": "AI プロファイルを使用してコマンドを説明する",
+			"description": "承認が必要なコマンド (機密性の高い引数を含む) を選択した API プロバイダーに送信します。これによりコストが発生したり、承認が遅れたりする可能性があります。査読者の説明はチャットで表示されます。 AI 承認が個別に有効になっていない限り、コマンドには依然として承認が必要です。",
+			"profile": "API プロファイルを確認する",
+			"noProfile": "API プロファイルを選択します",
+			"allowDecision": "AI にコマンドを承認または拒否させる",
+			"allowDecisionDescription": "AI レビュー担当者に承認の判定を依頼します。どちらの自動アクションも選択されていない場合は、その判断が提案として表示され、コマンドを実行するかどうかを決定します。",
+			"autoApprove": "自動承認",
+			"autoApproveDescription": "AI レビュー担当者が承認を推奨したときにコマンドを自動的に実行します。",
+			"autoDeny": "自動拒否",
+			"autoDenyDescription": "AI レビューアーが拒否を推奨した場合、コマンドを自動的にブロックします。レビュー担当者の説明はメイン AI に返されます。",
+			"instructions": "手順の確認",
+			"instructionsPlaceholder": "例: ワークスペース外でパッケージをインストールしたりファイルを変更したりするコマンドを拒否します。"
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "ツールが正常に更新されました",
 			"refreshError": "ツールの更新に失敗しました",
 			"toolParameters": "パラメーター"
+		},
+		"commitMessage": {
+			"name": "メッセージの生成をコミットする",
+			"modelLabel": "モデル",
+			"modelDescription": "コミットメッセージ生成用に保存された API プロファイルを選択します。現在の選択に従い、この設定をアクティブなプロファイルのままにしておきます。",
+			"activeProfile": "アクティブなプロファイル ({{profileName}}) を使用する",
+			"activeProfileFallback": "アクティブなプロファイルを使用する"
 		}
 	},
 	"promptCaching": {

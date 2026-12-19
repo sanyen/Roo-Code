@@ -266,7 +266,8 @@
 			"commandPlaceholder": "输入命令前缀（例如 'git '）",
 			"deniedCommandPlaceholder": "输入要拒绝的命令前缀（例如 'rm -rf'）",
 			"addButton": "添加",
-			"autoDenied": "前缀为 `{{prefix}}` 的命令已被用户禁止。不要通过运行其他命令来绕过此限制。"
+			"autoDenied": "前缀为 `{{prefix}}` 的命令已被用户禁止。不要通过运行其他命令来绕过此限制。",
+			"removeButton": "删除"
 		},
 		"apiRequestLimit": {
 			"title": "最大请求数",
@@ -279,6 +280,21 @@
 		},
 		"maxLimits": {
 			"description": "在请求批准继续之前，自动发出请求，最多不超过这些限制。"
+		},
+		"llm": {
+			"title": "AI命令回顾",
+			"enabled": "用 AI 配置文件解释命令",
+			"description": "将需要批准的命令（包括任何敏感参数）发送到选定的 API 提供商，这可能会产生费用或延迟批准。 The reviewer's explanation is shown in chat;除非单独启用 AI 批准，否则命令仍然需要您的批准。",
+			"profile": "查看API配置文件",
+			"noProfile": "选择 API 配置文件",
+			"allowDecision": "Let AI approve or deny commands",
+			"allowDecisionDescription": "向 AI 评审员请求批准决定。当两个自动操作均未选择时，其结论将显示为建议，您可以决定是否运行该命令。",
+			"autoApprove": "自动批准",
+			"autoApproveDescription": "当 AI 审阅者建议批准时自动运行命令。",
+			"autoDeny": "自动拒绝",
+			"autoDenyDescription": "当 AI 审阅者建议拒绝时，自动阻止命令。审稿人的解释被传回主AI。",
+			"instructions": "查看说明",
+			"instructionsPlaceholder": "例如：拒绝在工作区之外安装软件包或修改文件的命令。"
 		}
 	},
 	"providers": {
@@ -813,6 +829,13 @@
 			"refreshSuccess": "工具刷新成功",
 			"refreshError": "工具刷新失败",
 			"toolParameters": "参数"
+		},
+		"commitMessage": {
+			"name": "提交消息生成",
+			"modelLabel": "型号",
+			"modelDescription": "选择保存的 API 配置文件以生成提交消息。将此设置保留为活动配置文件以遵循您当前的选择。",
+			"activeProfile": "使用活动配置文件 ({{profileName}})",
+			"activeProfileFallback": "使用活动配置文件"
 		}
 	},
 	"promptCaching": {

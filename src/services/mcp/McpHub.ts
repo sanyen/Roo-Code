@@ -37,6 +37,7 @@ import { GlobalFileNames } from "../../shared/globalFileNames"
 import { fileExistsAtPath } from "../../utils/fs"
 import { arePathsEqual, getWorkspacePath } from "../../utils/path"
 import { injectVariables } from "../../utils/config"
+import { extractMcpSecretReferences, getMcpSecretKey, injectMcpSecrets } from "../../utils/mcp-secrets"
 import { safeWriteJson } from "../../utils/safeWriteJson"
 import { sanitizeMcpName, toolNamesMatch } from "../../utils/mcp-name"
 
@@ -507,6 +508,34 @@ export class McpHub {
 		return mcpSettingsFilePath
 	}
 
+	public async setMcpSecret(referenceName: string, serverName?: string): Promise<boolean> {
+		if (!/^[A-Za-z0-9_.-]+$/.test(referenceName)) {
+			throw new Error(`Invalid MCP secret reference "${referenceName}"`)
+		}
+
+		const provider = this.providerRef.deref()
+		if (!provider) {
+			throw new Error("Provider not available")
+		}
+
+		const secret = await vscode.window.showInputBox({
+			prompt: serverName
+				? `Enter the credential for MCP secret "${referenceName}" used by "${serverName}"`
+				: `Enter the credential for MCP secret "${referenceName}"`,
+			password: true,
+			ignoreFocusOut: true,
+			validateInput: (value) => (value.trim() ? undefined : "A credential value is required"),
+		})
+
+		if (secret === undefined) {
+			return false
+		}
+
+		await provider.context.secrets.store(getMcpSecretKey(referenceName), secret)
+		vscode.window.showInformationMessage(`Stored MCP secret "${referenceName}" securely`)
+		return true
+	}
+
 	private async watchMcpSettingsFile(): Promise<void> {
 		// Skip if test environment is detected or VSCode APIs are not available
 		if (process.env.NODE_ENV === "test" || !vscode.workspace.createFileSystemWatcher) {
@@ -698,10 +727,35 @@ export class McpHub {
 			let transport: StdioClientTransport | SSEClientTransport | StreamableHTTPClientTransport
 
 			// Inject variables to the config (environment, magic variables,...)
-			const configInjected = (await injectVariables(config, {
+			let configInjected = (await injectVariables(config, {
 				env: process.env,
 				workspaceFolder: vscode.workspace.workspaceFolders?.[0]?.uri.fsPath ?? "",
 			})) as typeof config
+
+			const provider = this.providerRef.deref()
+			if (!provider) {
+				throw new Error("Provider not available")
+			}
+
+			configInjected = await injectMcpSecrets(
+				configInjected,
+				async (referenceKey) => await provider.context.secrets.get(referenceKey),
+				async (referenceName) => {
+					const secret = await vscode.window.showInputBox({
+						prompt: `Enter the credential for MCP secret "${referenceName}" used by "${name}"`,
+						password: true,
+						ignoreFocusOut: true,
+						validateInput: (value) => (value.trim() ? undefined : "A credential value is required"),
+					})
+
+					if (secret === undefined) {
+						return undefined
+					}
+
+					await provider.context.secrets.store(getMcpSecretKey(referenceName), secret)
+					return secret
+				},
+			)
 
 			if (configInjected.type === "stdio") {
 				// On Windows, wrap commands with cmd.exe to handle non-exe executables like npx.ps1
@@ -862,7 +916,7 @@ export class McpHub {
 				type: "connected",
 				server: {
 					name,
-					config: JSON.stringify(configInjected),
+					config: JSON.stringify(config),
 					status: "connecting",
 					disabled: configInjected.disabled,
 					source,
@@ -1686,7 +1740,38 @@ export class McpHub {
 
 			// Remove the server from the settings
 			if (config.mcpServers[serverName]) {
+				const removedReferences = extractMcpSecretReferences(config.mcpServers[serverName])
 				delete config.mcpServers[serverName]
+
+				const remainingReferences = new Set(extractMcpSecretReferences(config.mcpServers))
+				try {
+					if (isProjectServer) {
+						const globalContent = await fs.readFile(await this.getMcpSettingsFilePath(), "utf-8")
+						const globalConfig = JSON.parse(globalContent)
+						extractMcpSecretReferences(globalConfig.mcpServers || {}).forEach((referenceName) =>
+							remainingReferences.add(referenceName),
+						)
+					} else {
+						const projectMcpPath = await this.getProjectMcpPath()
+						if (projectMcpPath) {
+							const projectContent = await fs.readFile(projectMcpPath, "utf-8")
+							const projectConfig = JSON.parse(projectContent)
+							extractMcpSecretReferences(projectConfig.mcpServers || {}).forEach((referenceName) =>
+								remainingReferences.add(referenceName),
+							)
+						}
+					}
+				} catch (error) {
+					console.warn("Failed to inspect remaining MCP secret references", error)
+				}
+				const provider = this.providerRef.deref()
+				if (provider) {
+					await Promise.all(
+						removedReferences
+							.filter((referenceName) => !remainingReferences.has(referenceName))
+							.map((referenceName) => provider.context.secrets.delete(getMcpSecretKey(referenceName))),
+					)
+				}
 
 				// Write the entire config back
 				const updatedConfig = {

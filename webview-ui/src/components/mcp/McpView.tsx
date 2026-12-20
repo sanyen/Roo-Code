@@ -163,6 +163,8 @@ const ServerRow = ({ server, alwaysAllowMcp }: { server: McpServer; alwaysAllowM
 		const configTimeout = JSON.parse(server.config)?.timeout
 		return configTimeout ?? 60 // Default 1 minute (60 seconds)
 	})
+	const secretNames = Array.from(server.config.matchAll(/\$\{secret:([A-Za-z0-9_.-]+)\}/g), (match) => match[1])
+	const uniqueSecretNames = Array.from(new Set(secretNames))
 
 	// Computed property to check if server is expandable
 	const isExpandable = server.status === "connected" && !server.disabled
@@ -229,6 +231,15 @@ const ServerRow = ({ server, alwaysAllowMcp }: { server: McpServer; alwaysAllowM
 		setShowDeleteConfirm(false)
 	}
 
+	const handleSetSecret = (secretName: string) => {
+		vscode.postMessage({
+			type: "setMcpSecret",
+			serverName: server.name,
+			secretName,
+			source: server.source || "global",
+		})
+	}
+
 	return (
 		<div style={{ marginBottom: "10px" }}>
 			<div
@@ -267,6 +278,17 @@ const ServerRow = ({ server, alwaysAllowMcp }: { server: McpServer; alwaysAllowM
 				<div
 					style={{ display: "flex", alignItems: "center", marginRight: "8px" }}
 					onClick={(e) => e.stopPropagation()}>
+					{uniqueSecretNames.map((secretName) => (
+						<Button
+							key={secretName}
+							variant="ghost"
+							size="icon"
+							onClick={() => handleSetSecret(secretName)}
+							title={`Set credential: ${secretName}`}
+							style={{ marginRight: "8px" }}>
+							<span className="codicon codicon-key" style={{ fontSize: "14px" }}></span>
+						</Button>
+					))}
 					<Button
 						variant="ghost"
 						size="icon"

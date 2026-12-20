@@ -430,6 +430,7 @@ export interface WebviewMessage {
 		| "openKeyboardShortcuts"
 		| "openMcpSettings"
 		| "openProjectMcpSettings"
+		| "setMcpSecret"
 		| "restartMcpServer"
 		| "refreshAllMcpServers"
 		| "toggleToolAlwaysAllow"
@@ -547,6 +548,7 @@ export interface WebviewMessage {
 	commands?: string[]
 	audioType?: AudioType
 	serverName?: string
+	secretName?: string
 	toolName?: string
 	alwaysAllow?: boolean
 	isEnabled?: boolean

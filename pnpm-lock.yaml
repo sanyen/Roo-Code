@@ -999,8 +999,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.0
       remove-markdown:
-        specifier: ^0.6.0
-        version: 0.6.2
+        specifier: ^0.8.4
+        version: 0.8.4
       shell-quote:
         specifier: ^1.8.2
         version: 1.8.2
@@ -11292,8 +11292,8 @@ packages:
   remark-stringify@11.0.0:
     resolution: {integrity: sha512-1OSmLd3awB/t8qdoEOMazZkNsfVTeY4fTsgzcQFdXNq8ToTN4ZGwrMnlda4K6smTFKD+GRV6O48i6Z4iKgPPpw==}
 
-  remove-markdown@0.6.2:
-    resolution: {integrity: sha512-EijDXJZbzpGbQBd852ViUzcqgpMujthM+SAEHiWCMcZonRbZ+xViWKLJA/vrwbDwYdxrs1aFDjpBhcGrZoJRGA==}
+  remove-markdown@0.8.4:
+    resolution: {integrity: sha512-SE1DEnBv1kSpFRdRF2VvUpOKo6Jye26Rr3E3ih6Q2swTiU2+ghAn15VHLecPlG9dx+wYQYnLhdSblN03Z1wRaQ==}
 
   renderkid@3.0.0:
     resolution: {integrity: sha512-q/7VIQA8lmM1hF+jn+sFSPWGlMkSAeNYcPLmDQx2zzuiDfaLrOmumR8iaUKlenFgh0XRPIUeSPlH3A+AW3Z5pg==}
@@ -26441,7 +26441,7 @@ snapshots:
       mdast-util-to-markdown: 2.1.2
       unified: 11.0.5
 
-  remove-markdown@0.6.2: {}
+  remove-markdown@0.8.4: {}
 
   renderkid@3.0.0:
     dependencies:

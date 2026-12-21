@@ -1,5 +1,13 @@
 # Roo Code Changelog
 
+## 3.56.0
+
+### Minor Changes
+
+- Add secure MCP credential storage using VS Code SecretStorage
+- Support `${secret:name}` references in MCP server environment variables and HTTP headers
+- Add an MCP view action for updating stored credentials
+
 ## 3.55.0
 
 ### Minor Changes

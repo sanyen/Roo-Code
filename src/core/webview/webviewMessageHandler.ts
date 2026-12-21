@@ -1285,6 +1285,23 @@ export const webviewMessageHandler = async (provider: ClineProvider, message: We
 
 			break
 		}
+		case "setMcpSecret": {
+			if (!message.secretName || !message.serverName) {
+				break
+			}
+
+			try {
+				const stored = await provider.getMcpHub()?.setMcpSecret(message.secretName, message.serverName)
+				if (stored) {
+					await provider.getMcpHub()?.restartConnection(message.serverName!, message.source)
+				}
+			} catch (error) {
+				const errorMessage = error instanceof Error ? error.message : String(error)
+				provider.log(`Failed to set MCP secret: ${errorMessage}`)
+				vscode.window.showErrorMessage(errorMessage)
+			}
+			break
+		}
 		case "deleteMcpServer": {
 			if (!message.serverName) {
 				break
